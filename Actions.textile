@@ -1,0 +1,11 @@
+Here's a complete list of all the different actions and their response.
+
+h2. Summary of actions
+
+|_. Action Name |_. Version Added |_. Summary |
+| getActions | 1.0 | Returns a list of all the available actions |
+
+h2. More information
+
+* getActions
+Request: @api.php?action=getActions&@
