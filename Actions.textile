@@ -3,9 +3,26 @@ Here's a complete list of all the different actions and their response.
 h2. Summary of actions
 
 |_. Action Name |_. Version Added |_. Summary |
-| getActions | 1.0 | Returns a list of all the available actions |
+| "authenticate":#authenticate| 1.0 | Authenticates the user and returns the hash that the user has to use for future requests |
+| "getActions":#getActions| 1.0 | Returns a list of all the available actions |
+| "getAlerts":#getAlerts | 1.1 | Returns the alerts of the specified user |
+| "getAvatar":#getAvatar | 1.0 | Returns the avatar of the specified user |
+| "getGroup":#getGroup| 1.0 | Returns any relevant information about the specified group |
+| "getUser":#getUser | 1.0 | Returns any relevant information about the specified user |
+| "getUsers":#getUsers | 1.0 | Searches through the usernames depending on the input |
 
-h2. More information
+h2. More information about each action
 
-* getActions
-Request: @api.php?action=getActions&@
+h4. <a name="authenticate" href="#authenticate">authenticate</a>
+
+Authenticates the user and returns the hash that the user has to use for future requests.
+
+*Request:* api.php?action=authenticate&username=*USERNAME*&password=PASSWORD
+*Example:* api.php?action=authenticate&username=*Contex*&password=MySecretPassword
+*Response:*
+<code>
+{
+  "hash": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+}
+</code>
+h4. <a name="getAlerts" />getAlerts
