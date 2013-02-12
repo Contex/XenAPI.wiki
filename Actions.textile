@@ -3,8 +3,8 @@ Here's a complete list of all the different actions and their response.
 h2. Summary of actions
 
 |_. Action Name |_. Version Added |_. Summary |
-| "authenticate":#authenticate| 1.0 | Authenticates the user and returns the hash that the user has to use for future requests |
-| "getActions":#getActions| 1.0 | Returns a list of all the available actions |
+| "authenticate":#authenticate | 1.0 | Authenticates the user and returns the hash that the user has to use for future requests |
+| "getActions":#getActions | 1.0 | Returns a list of all the available actions and their permission levels |
 | "getAlerts":#getAlerts | 1.1 | Returns the alerts of the specified user |
 | "getAvatar":#getAvatar | 1.0 | Returns the avatar of the specified user |
 | "getGroup":#getGroup| 1.0 | Returns any relevant information about the specified group |
@@ -17,12 +17,80 @@ h4. <a name="authenticate" href="#authenticate">authenticate</a>
 
 Authenticates the user and returns the hash that the user has to use for future requests.
 
-*Request:* api.php?action=authenticate&username=*USERNAME*&password=PASSWORD
-*Example:* api.php?action=authenticate&username=*Contex*&password=MySecretPassword
+*Request:* api.php?action=__authenticate__&username=*__USERNAME__*&password=*__PASSWORD__*
+*Example:* api.php?action=__authenticate__&username=*__Contex__*&password=*__MySecretPassword__*
 *Response:*
-<code>
-{
+<pre><code>{
   "hash": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
-}
-</code>
-h4. <a name="getAlerts" />getAlerts
+}</code></pre>
+
+***
+
+h4. <a name="getActions" href="#getActions">getActions</a>
+
+Returns a list of all the available actions and their permission levels.
+
+*Request:* api.php?action=__getActions__
+*Response:*
+<pre><code>{
+  "getactions": "public",
+  "getalerts": "private",
+  "getuser": "authenticated",
+  "getavatar": "public",
+  "getusers": "public",
+  "getgroup": "public",
+  "authenticate": "public"
+}</code></pre>
+
+***
+
+h4. <a name="getAlerts" href="#getAlerts">getAlerts</a>
+
+Grabs the alerts from the specified user, if type is not specified, default (recent alerts) is used instead.
+
+*NOTE:* The "*__value__*" argument will only work for the user itself and not on others users unless the permission argument for the  "getalerts" action is changed (default permission: private).
+
+Options for the "*__type__*" argument are:
+* *fetchPopupItems*: Fetch alerts viewed in the last options:alertsPopupExpiryHours hours.
+* *fetchRecent*:     Fetch alerts viewed in the last options:alertExpiryDays days.
+* *fetchAll*:        Fetch alerts regardless of their view_date.
+
+For more information, see /library/XenForo/Model/Alert.php.
+
+*Error Codes*
+
+|_. Error ID |_. Cause of error |
+| "*1*":#error-id-1 | The "value" argument was set but empty |
+| "*1*":#error-id-1 | The "type" argument was set but empty |
+| "*3*":#error-id-3 | Neither of the "value" and "hash" arguments were set |
+| "*3*":#error-id-3 | The "hash" argument was an API key but the "value" argument was not set |
+| "*4*":#error-id-4 | The "value" argument was not a valid user (not registered) |
+
+See "*Error Codes*":#error-codes for more information.
+
+*Requests:*
+* api.php?action=__getAlerts__&hash=*__USERNAME:HASH__*
+* api.php?action=__getAlerts__&type=*__fetchAll__*&hash=*__USERNAME:HASH__*
+* api.php?action=__getAlerts__&value=*__USERNAME__*&hash=*__USERNAME:HASH__*
+* api.php?action=__getAlerts__&value=*__USERNAME__*&type=*__fetchAll__*&hash=*__USERNAME:HASH__*
+* api.php?action=__getAlerts__&value=*__USERNAME__*&hash=*__API_KEY__*
+* api.php?action=__getAlerts__&value=*__USERNAME__*&type=*__fetchAll__*&hash=*__API_KEY__*
+
+*Examples*
+* api.php?action=__getAlerts__&hash=*__Contex:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08__*
+* api.php?action=__getAlerts__&type=*__fetchAll__*&hash=*__Contex:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08__*
+* api.php?action=__getAlerts__&value=*__JohnDoe__*&hash=*__Contex:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08__*
+* api.php?action=__getAlerts__&value=*__JohnDoe__*&type=*__fetchAll__*&hash=*__Contex:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08__*
+* api.php?action=__getAlerts__&value=*__JohnDoe__*&hash=*__API_KEY__*
+* api.php?action=__getAlerts__&value=*__JohnDoe__*&type=*__fetchAll__*&hash=*__API_KEY__*
+
+*Response:*
+<pre><code>{
+  "getactions": "public",
+  "getalerts": "private",
+  "getuser": "authenticated",
+  "getavatar": "public",
+  "getusers": "public",
+  "getgroup": "public",
+  "authenticate": "public"
+}</code></pre>
