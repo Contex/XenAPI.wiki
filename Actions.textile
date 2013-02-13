@@ -13,6 +13,22 @@ h2. Summary of actions
 | "getUser":#getUser | 1.0 | Returns any relevant information about the specified user |
 | "getUsers":#getUsers | 1.0 | Searches through the usernames depending on the input |
 
+h2. <a name="error-codes" href="#error-codes">Error Codes</a>
+
+|_. Error ID |_. Error Message |
+| "*0*":#error-id-0 | <a name="error-id-0" />Unknown error |
+| "*1*":#error-id-1 | <a name="error-id-1" />Argument: '{ERROR}', is empty/missing a value |
+| "*2*":#error-id-2 | <a name="error-id-2" />'{ERROR}', is not a supported action |
+| "*3*":#error-id-3 | <a name="error-id-3" />Missing argument: '{ERROR}' |
+| "*4*":#error-id-4 | <a name="error-id-4" />No user found with the argument: '{ERROR}' |
+| "*5*":#error-id-5 | <a name="error-id-5" />Authentication error: '{ERROR}' |
+| "*6*":#error-id-6 | <a name="error-id-6" />'{ERROR}' is not a valid hash |
+| "*7*":#error-id-7 | <a name="error-id-7" />No group found with the argument: '{ERROR}' |
+| "*8*":#error-id-8 | <a name="error-id-8" />You do not have permissions to use the '{ERROR}' action |
+| "*9*":#error-id-9 | <a name="error-id-9" />You are not permitted to use the '{ERROR}' action on others (remove the value argument) |
+| "*10*":#error-id-10 | <a name="error-id-10" />You do not have permission to use the '{ERROR}' action |
+| "*11*":#error-id-11 | <a name="error-id-11" />'{ERROR}' is a supported action but there is no code for it yet |
+
 h2. More information about each action
 
 h4. <a name="authenticate" href="#authenticate">authenticate</a>
