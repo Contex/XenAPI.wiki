@@ -1,5 +1,7 @@
 Here's a complete list of all the different actions and their response.
 
+For these examples I'm using __9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08__ as the user hash and __d8e8fca2dc0f896fd7cb4cb0031ba249__ as the API key.
+
 h2. Summary of actions
 
 |_. Action Name |_. Version Added |_. Summary |
@@ -18,7 +20,7 @@ h4. <a name="authenticate" href="#authenticate">authenticate</a>
 Authenticates the user and returns the hash that the user has to use for future requests.
 
 *Request:* api.php?action=__authenticate__&username=*__USERNAME__*&password=*__PASSWORD__*
-*Example:* api.php?action=__authenticate__&username=*__Contex__*&password=*__MySecretPassword__*
+*Example:* api.php?action=__authenticate__&username=*__Contex__*&password=*__MyPassword__*
 *Response:*
 <pre><code>{
   "hash": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
@@ -69,28 +71,84 @@ For more information, see /library/XenForo/Model/Alert.php.
 See "*Error Codes*":#error-codes for more information.
 
 *Requests:*
-* api.php?action=__getAlerts__&hash=*__USERNAME:HASH__*
-* api.php?action=__getAlerts__&type=*__fetchAll__*&hash=*__USERNAME:HASH__*
-* api.php?action=__getAlerts__&value=*__USERNAME__*&hash=*__USERNAME:HASH__*
-* api.php?action=__getAlerts__&value=*__USERNAME__*&type=*__fetchAll__*&hash=*__USERNAME:HASH__*
-* api.php?action=__getAlerts__&value=*__USERNAME__*&hash=*__API_KEY__*
-* api.php?action=__getAlerts__&value=*__USERNAME__*&type=*__fetchAll__*&hash=*__API_KEY__*
+<pre>api.php?action=__getAlerts__&hash=*__USERNAME:HASH__*
+api.php?action=__getAlerts__&type=*__fetchAll__*&hash=*__USERNAME:HASH__*
+api.php?action=__getAlerts__&value=*__USERNAME__*&hash=*__USERNAME:HASH__*
+api.php?action=__getAlerts__&value=*__USERNAME__*&type=*__fetchAll__*&hash=*__USERNAME:HASH__*
+api.php?action=__getAlerts__&value=*__USERNAME__*&hash=*__API_KEY__*
+api.php?action=__getAlerts__&value=*__USERNAME__*&type=*__fetchAll__*&hash=*__API_KEY__*
+</pre>
 
 *Examples*
-* api.php?action=__getAlerts__&hash=*__Contex:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08__*
-* api.php?action=__getAlerts__&type=*__fetchAll__*&hash=*__Contex:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08__*
-* api.php?action=__getAlerts__&value=*__JohnDoe__*&hash=*__Contex:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08__*
-* api.php?action=__getAlerts__&value=*__JohnDoe__*&type=*__fetchAll__*&hash=*__Contex:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08__*
-* api.php?action=__getAlerts__&value=*__JohnDoe__*&hash=*__API_KEY__*
-* api.php?action=__getAlerts__&value=*__JohnDoe__*&type=*__fetchAll__*&hash=*__API_KEY__*
+<pre>api.php?action=__getAlerts__&hash=*__Contex:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08__*
+api.php?action=__getAlerts__&type=*__fetchAll__*&hash=*__Contex:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08__*
+api.php?action=__getAlerts__&value=*__JohnDoe__*&hash=*__Contex:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08__*
+api.php?action=__getAlerts__&value=*__JohnDoe__*&type=*__fetchAll__*&hash=*__Contex:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08__*
+api.php?action=__getAlerts__&value=*__JohnDoe__*&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba249__*
+api.php?action=__getAlerts__&value=*__JohnDoe__*&type=*__fetchAll__*&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba249__*
+</pre>
 
 *Response:*
 <pre><code>{
-  "getactions": "public",
-  "getalerts": "private",
-  "getuser": "authenticated",
-  "getavatar": "public",
-  "getusers": "public",
-  "getgroup": "public",
-  "authenticate": "public"
+  "alerts": {
+    "563926": {
+      "alert_id": 563926,
+      "alerted_user_id": 1,
+      "content_type": "user",
+      "content_id": 1,
+      "action": "following",
+      "event_date": 1359927097,
+      "view_date": 0,
+      "extra_data": "",
+      "alert_handler_class": "XenForo_AlertHandler_User",
+      "content": {
+        "user_id": 1,
+        "username": "Contex",
+        "email": "me@contex.me",
+        "gender": "",
+        "custom_title": "",
+        "language_id": 1,
+        "style_id": 8,
+        "timezone": "America\/Los_Angeles",
+        "visible": 1,
+        "user_group_id": 3,
+        "secondary_group_ids": "2,4,7",
+        "display_style_group_id": 3,
+        "permission_combination_id": 45,
+        "message_count": 135,
+        "conversations_unread": 0,
+        "register_date": 1308798946,
+        "last_activity": 1359841741,
+        "trophy_points": 28,
+        "alerts_unread": 1,
+        "avatar_date": 1340917178,
+        "avatar_width": 90,
+        "avatar_height": 90,
+        "gravatar": "",
+        "user_state": "valid",
+        "is_moderator": 1,
+        "is_admin": 1,
+        "is_banned": 0,
+        "like_count": 47,
+        "warning_points": 0,
+        "mood_id": 70,
+        "friend_count": 0,
+        "personal_friend_count": 0
+      },
+      "user": {
+        "user_id": 7252,
+        "username": "Jane Doe",
+        "gender": "female",
+        "gravatar": "",
+        "avatar_date": 1359926902
+      },
+      "new": true,
+      "unviewed": true
+    }
+  },
+  "alertHandlers": {
+    "XenForo_AlertHandler_User": {
+      
+    }
+  }
 }</code></pre>
