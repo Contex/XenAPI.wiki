@@ -37,7 +37,7 @@ Authenticates the user and returns the hash that the user has to use for future 
 
 *<a name="authenticate-request" href="#authenticate-request">Request</a>:* api.php?action=__authenticate__&username=*__USERNAME__*&password=*__PASSWORD__*
 *<a name="authenticate-example" href="#authenticate-example">Example</a>:* api.php?action=__authenticate__&username=*__Contex__*&password=*__MyPassword__*
-*<a name="authenticate-response" href="#authenticate-reponse">Reponse</a>:*
+*<a name="authenticate-response" href="#authenticate-response">Response</a>:*
 <pre><code>{
   "hash": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
 }</code></pre>
@@ -49,7 +49,7 @@ h4. <a name="getActions" href="#getActions">getActions</a>
 Returns a list of all the available actions and their permission levels.
 
 *<a name="getActions-request" href="#getActions-request">Request</a>:* api.php?action=__getActions__
-*<a name="getActions-response" href="#getActions-reponse">Reponse</a>:*
+*<a name="getActions-response" href="#getActions-response">Response</a>:*
 <pre><code>{
   "getactions": "public",
   "getalerts": "private",
@@ -104,7 +104,7 @@ api.php?action=__getAlerts__&value=*__JohnDoe__*&hash=*__d8e8fca2dc0f896fd7cb4cb
 api.php?action=__getAlerts__&value=*__JohnDoe__*&type=*__fetchAll__*&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba249__*
 </pre>
 
-*<a name="getAlerts-response" href="#getAlerts-response">Reponse</a>:*
+*<a name="getAlerts-response" href="#getAlerts-response">Response</a>:*
 <pre><code>{
   "alerts": {
     "563926": {
