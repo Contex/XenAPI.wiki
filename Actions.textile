@@ -35,9 +35,9 @@ h4. <a name="authenticate" href="#authenticate">authenticate</a>
 
 Authenticates the user and returns the hash that the user has to use for future requests.
 
-*Request:* api.php?action=__authenticate__&username=*__USERNAME__*&password=*__PASSWORD__*
-*Example:* api.php?action=__authenticate__&username=*__Contex__*&password=*__MyPassword__*
-*Response:*
+*<a name="authenticate-request" href="#authenticate-request">Request</a>:* api.php?action=__authenticate__&username=*__USERNAME__*&password=*__PASSWORD__*
+*<a name="authenticate-example" href="#authenticate-example">Example</a>:* api.php?action=__authenticate__&username=*__Contex__*&password=*__MyPassword__*
+*<a name="authenticate-response" href="#authenticate-reponse">Reponse</a>:*
 <pre><code>{
   "hash": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
 }</code></pre>
@@ -48,8 +48,8 @@ h4. <a name="getActions" href="#getActions">getActions</a>
 
 Returns a list of all the available actions and their permission levels.
 
-*Request:* api.php?action=__getActions__
-*Response:*
+*<a name="getActions-request" href="#getActions-request">Request</a>:* api.php?action=__getActions__
+*<a name="getActions-response" href="#getActions-reponse">Reponse</a>:*
 <pre><code>{
   "getactions": "public",
   "getalerts": "private",
@@ -75,7 +75,7 @@ Options for the "*__type__*" argument are:
 
 For more information, see /library/XenForo/Model/Alert.php.
 
-*Error Codes*
+*<a name="getAlerts-error-codes" href="#getAlerts-error-codes">Error Codes</a>:*
 
 |_. Error ID |_. Cause of error |
 | "*1*":#error-id-1 | The "value" argument was set but empty |
@@ -86,7 +86,7 @@ For more information, see /library/XenForo/Model/Alert.php.
 
 See "*Error Codes*":#error-codes for more information.
 
-*Requests:*
+*<a name="getAlerts-requests" href="#getAlerts-requests">Requests</a>:*
 <pre>api.php?action=__getAlerts__&hash=*__USERNAME:HASH__*
 api.php?action=__getAlerts__&type=*__fetchAll__*&hash=*__USERNAME:HASH__*
 api.php?action=__getAlerts__&value=*__USERNAME__*&hash=*__USERNAME:HASH__*
@@ -95,7 +95,7 @@ api.php?action=__getAlerts__&value=*__USERNAME__*&hash=*__API_KEY__*
 api.php?action=__getAlerts__&value=*__USERNAME__*&type=*__fetchAll__*&hash=*__API_KEY__*
 </pre>
 
-*Examples*
+*<a name="getAlerts-examples" href="#getAlerts-examples">Examples</a>:*
 <pre>api.php?action=__getAlerts__&hash=*__Contex:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08__*
 api.php?action=__getAlerts__&type=*__fetchAll__*&hash=*__Contex:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08__*
 api.php?action=__getAlerts__&value=*__JohnDoe__*&hash=*__Contex:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08__*
@@ -104,7 +104,7 @@ api.php?action=__getAlerts__&value=*__JohnDoe__*&hash=*__d8e8fca2dc0f896fd7cb4cb
 api.php?action=__getAlerts__&value=*__JohnDoe__*&type=*__fetchAll__*&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba249__*
 </pre>
 
-*Response:*
+*<a name="getAlerts-response" href="#getAlerts-reponse">Reponse</a>:*
 <pre><code>{
   "alerts": {
     "563926": {
