@@ -104,7 +104,7 @@ api.php?action=__getAlerts__&value=*__JohnDoe__*&hash=*__d8e8fca2dc0f896fd7cb4cb
 api.php?action=__getAlerts__&value=*__JohnDoe__*&type=*__fetchAll__*&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba249__*
 </pre>
 
-*<a name="getAlerts-response" href="#getAlerts-reponse">Reponse</a>:*
+*<a name="getAlerts-response" href="#getAlerts-response">Reponse</a>:*
 <pre><code>{
   "alerts": {
     "563926": {
