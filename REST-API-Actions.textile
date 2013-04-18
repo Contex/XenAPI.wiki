@@ -94,7 +94,7 @@ h4. <a name="getAddons" href="#getAddons">getAddons</a>
 
 Returns all the installed addons, if type is not specified, default (all) is used instead.
 
-Options for the "*__type__*" argument are:
+<a name="getAddons-options" href="#getAddons-options">Options for the "*__type__*" argument are:</a>
 * *all*:      This is default, and will return all the addons, ignoring if they are installed or not.
 * *enabled*:  Fetches all the addons that are enabled, ignoring the disabled ones.
 * *disabled*: Fetches all the addons that are disabled, ignoring the enabled ones.
@@ -179,7 +179,7 @@ Grabs the alerts from the specified user, if type is not specified, default (rec
 
 *NOTE:* The "*__value__*" argument will only work for the user itself and not on others users unless the permission argument for the  "getalerts" action is changed (default permission: private).
 
-Options for the "*__type__*" argument are:
+<a name="getAlerts-options" href="#getAlerts-options">Options for the "*__type__*" argument are:</a>
 * *fetchPopupItems*: Fetch alerts viewed in the last options:alertsPopupExpiryHours hours.
 * *fetchRecent*:     Fetch alerts viewed in the last options:alertExpiryDays days.
 * *fetchAll*:        Fetch alerts regardless of their view_date.
