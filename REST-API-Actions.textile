@@ -1,0 +1,415 @@
+Here's a complete list of all the different actions and their response.
+
+For these examples I'm using __9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08__ as the user hash and __d8e8fca2dc0f896fd7cb4cb0031ba249__ as the API key.
+
+h2. Summary of actions
+
+|_. Action Name |_. Version Added |_. Summary |
+| "authenticate":#authenticate | 1.0 | Authenticates the user and returns the hash that the user has to use for future requests |
+| "getAddon":#getAddon | 1.2 | Returns any relevant information about the specified addon |
+| "getAddons":#getAddons | 1.2 | Returns a list of the installed addons |
+| "getActions":#getActions | 1.0 | Returns a list of all the available actions and their permission levels |
+| "getAlerts":#getAlerts | 1.1 | Returns the alerts of the specified user |
+| "getAvatar":#getAvatar | 1.0 | Returns the avatar of the specified user |
+| "getGroup":#getGroup| 1.0 | Returns any relevant information about the specified group |
+| "getResource":#getResource | 1.2 | Returns any relevant information about the specified resource |
+| "getResources":#getResources | 1.2 | Returns a list of the resources |
+| "getUser":#getUser | 1.0 | Returns any relevant information about the specified user |
+| "getUsers":#getUsers | 1.0 | Searches through the usernames depending on the input |
+
+h2. <a name="error-codes" href="#error-codes">Error Codes</a>
+
+|_. Error ID |_. Error Message |
+| "*0*":#error-id-0 | <a name="error-id-0" />Unknown error |
+| "*1*":#error-id-1 | <a name="error-id-1" />Argument: "{ERROR}", is empty/missing a value |
+| "*2*":#error-id-2 | <a name="error-id-2" />"{ERROR}", is not a supported action |
+| "*3*":#error-id-3 | <a name="error-id-3" />Missing argument: "{ERROR}" |
+| "*4*":#error-id-4 | <a name="error-id-4" />No user found with the argument: "{ERROR}" |
+| "*5*":#error-id-5 | <a name="error-id-5" />Authentication error: "{ERROR}" |
+| "*6*":#error-id-6 | <a name="error-id-6" />"{ERROR}" is not a valid hash |
+| "*7*":#error-id-7 | <a name="error-id-7" />No group found with the argument: "{ERROR}" |
+| "*8*":#error-id-8 | <a name="error-id-8" />You do not have permissions to use the "{ERROR}" action |
+| "*9*":#error-id-9 | <a name="error-id-9" />You are not permitted to use the "{ERROR}" action on others (remove the value argument) |
+| "*10*":#error-id-10 | <a name="error-id-10" />You do not have permission to use the "{ERROR}" action |
+| "*11*":#error-id-11 | <a name="error-id-11" />"{ERROR}" is a supported action but there is no code for it yet |
+| "*12*":#error-id-12 | <a name="error-id-12" />"{ERROR}" is a unknown request method |
+| "*13*":#error-id-13 | <a name="error-id-13" />"{ERROR}" is not an installed addon |
+| "*14*":#error-id-14 | <a name="error-id-14" />"{ERROR}" is not an author of any resources |
+| "*15*":#error-id-15 | <a name="error-id-15" />Could not find a resource with ID "{ERROR}" |
+| "*16*":#error-id-16 | <a name="error-id-16" />Could not find a required model to perform this request: "{ERROR}" |
+| "*17*":#error-id-17 | <a name="error-id-17" />The API key has not been changed, make sure you use another API key before using this API. |
+
+h2. More information about each action
+
+h4. <a name="authenticate" href="#authenticate">authenticate</a>
+
+Authenticates the user and returns the hash that the user has to use for future requests.
+
+*<a name="authenticate-request" href="#authenticate-request">Request</a>:* api.php?action=__authenticate__&username=*__USERNAME__*&password=*__PASSWORD__*
+*<a name="authenticate-example" href="#authenticate-example">Example</a>:* api.php?action=__authenticate__&username=*__Contex__*&password=*__MyPassword__*
+*<a name="authenticate-response" href="#authenticate-response">Response</a>:*
+<pre><code>{
+  "hash": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+}</code></pre>
+
+***
+
+h4. <a name="getAddon" href="#getAddon">getAddon</a>
+
+Returns any relevant addon information about the specified by the "*__value__*" arguement.
+
+*NOTE:* Only addon ID's can be used for the "*__value__*" parameter. Addon ID's can be found by using the '<a href="#getAddons">getAddons</a>' action.
+
+*<a name="getAlerts-error-codes" href="#getAlerts-error-codes">Error Codes</a>:*
+
+|_. Error ID |_. Cause of error |
+| "*1*":#error-id-1 | The "value" argument was set but empty |
+| "*3*":#error-id-3 | Neither of the "value" and "hash" arguments were set |
+| "*4*":#error-id-13 | The "value" argument is not installed |
+
+See "*Error Codes*":#error-codes for more information.
+
+*<a name="getAddon-requests" href="#getAddon-requests">Requests</a>:*
+<pre>api.php?action=__getAlerts__&value=*__ADDON_ID__*&hash=*__USERNAME:HASH__*
+api.php?action=__getAlerts__&value=*__ADDON_ID__*&hash=*__API_KEY__*
+</pre>
+
+*<a name="getAddon-examples" href="#getAddon-examples">Examples</a>:*
+<pre>api.php?action=__getAlerts__&value=*__PostRating__*&hash=*__Contex:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08__*
+api.php?action=__getAlerts__&value=*__PostRating__*&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba249__*
+</pre>
+
+*<a name="getAddon-response" href="#getAddon-response">Response</a>:*
+<pre><code>{
+  "id": "PostRating",
+  "title": "Post Ratings",
+  "version": "1.5.0",
+  "enabled": true,
+  "url": "http:\/\/xenforo.com\/community\/resources\/post-ratings-taking-likes-to-the-next-level.410\/"
+}</code></pre>
+
+***
+
+h4. <a name="getAddons" href="#getAddons">getAddons</a>
+
+Returns all the installed addons, if type is not specified, default (all) is used instead.
+
+Options for the "*__type__*" argument are:
+* *all*:      This is default, and will return all the addons, ignoring if they are installed or not.
+* *enabled*:  Fetches all the addons that are enabled, ignoring the disabled ones.
+* *disabled*: Fetches all the addons that are disabled, ignoring the enabled ones.
+
+*<a name="getAddons-error-codes" href="#getAddons-error-codes">Error Codes</a>:*
+
+|_. Error ID |_. Cause of error |
+| "*1*":#error-id-1 | The "type" argument was set but empty |
+| "*3*":#error-id-3 | The "hash" argument was an API key but the "type" argument was not set |
+
+See "*Error Codes*":#error-codes for more information.
+
+*<a name="getAddons-requests" href="#getAddons-requests">Requests</a>:*
+<pre>api.php?action=__getAddons__&hash=*__USERNAME:HASH__*
+api.php?action=__getAddons__&hash=*__API_KEY__*
+api.php?action=__getAddons__&type=*__TYPE__*&hash=*__USERNAME:HASH__*
+api.php?action=__getAddons__&type=*__TYPE__*&hash=*__API_KEY__*
+</pre>
+
+*<a name="getAddons-examples" href="#getAddons-examples">Examples</a>:*
+<pre>api.php?action=__getAddons__&hash=*__Contex:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08__*
+api.php?action=__getAddons__&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba249__*
+api.php?action=__getAddons__&type=*__enabled__*&hash=*__Contex:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08__*
+api.php?action=__getAddons__&type=*__enabled__*&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba249__*
+</pre>
+
+*<a name="getAddons-response" href="#getAddons-response">Response</a>:*
+<pre><code>{
+  "count": 3,
+  "addons": [
+    {
+      "id": "xenCODE_KeywordsMeta",
+      "title": "'Keywords' Meta Tag by xenCODE",
+      "version": "1.0.0",
+      "enabled": true,
+      "url": "http:\/\/xenforo.com\/community\/resources\/authors\/mr-goodie2shoes.11736\/"
+    },
+    {
+      "id": "8thos_bar_flex",
+      "title": "8thos Bar for Flexile",
+      "version": "1.5",
+      "enabled": true,
+      "url": ""
+    },
+    {
+      "id": "RichUsernameEverywhere",
+      "title": "Add Username Style to Last Post",
+      "version": "1.0.1",
+      "enabled": true,
+      "url": "http:\/\/www.madnaoki.com"
+    }
+  ]
+}</code></pre>
+
+***
+
+h4. <a name="getActions" href="#getActions">getActions</a>
+
+Returns a list of all the available actions and their permission levels.
+
+*<a name="getActions-request" href="#getActions-request">Request</a>:* api.php?action=__getActions__
+*<a name="getActions-response" href="#getActions-response">Response</a>:*
+<pre><code>{
+  "getactions": "public",
+  "getalerts": "private",
+  "getuser": "authenticated",
+  "getavatar": "public",
+  "getusers": "public",
+  "getgroup": "public",
+  "authenticate": "public"
+  "getaddons": "administrator"
+  "getaddon": "administrator"
+  "getresources": "administrator"
+  "getresource": "administrator"
+}</code></pre>
+
+***
+
+h4. <a name="getAlerts" href="#getAlerts">getAlerts</a>
+
+Grabs the alerts from the specified user, if type is not specified, default (recent alerts) is used instead.
+
+*NOTE:* The "*__value__*" argument will only work for the user itself and not on others users unless the permission argument for the  "getalerts" action is changed (default permission: private).
+
+Options for the "*__type__*" argument are:
+* *fetchPopupItems*: Fetch alerts viewed in the last options:alertsPopupExpiryHours hours.
+* *fetchRecent*:     Fetch alerts viewed in the last options:alertExpiryDays days.
+* *fetchAll*:        Fetch alerts regardless of their view_date.
+
+For more information, see /library/XenForo/Model/Alert.php.
+
+*<a name="getAlerts-error-codes" href="#getAlerts-error-codes">Error Codes</a>:*
+
+|_. Error ID |_. Cause of error |
+| "*1*":#error-id-1 | The "value" argument was set but empty |
+| "*1*":#error-id-1 | The "type" argument was set but empty |
+| "*3*":#error-id-3 | Neither of the "value" and "hash" arguments were set |
+| "*3*":#error-id-3 | The "hash" argument was an API key but the "value" argument was not set |
+| "*4*":#error-id-4 | The "value" argument was not a valid user (not registered) |
+
+See "*Error Codes*":#error-codes for more information.
+
+*<a name="getAlerts-requests" href="#getAlerts-requests">Requests</a>:*
+<pre>api.php?action=__getAlerts__&hash=*__USERNAME:HASH__*
+api.php?action=__getAlerts__&type=*__fetchAll__*&hash=*__USERNAME:HASH__*
+api.php?action=__getAlerts__&value=*__USERNAME__*&hash=*__USERNAME:HASH__*
+api.php?action=__getAlerts__&value=*__USERNAME__*&type=*__fetchAll__*&hash=*__USERNAME:HASH__*
+api.php?action=__getAlerts__&value=*__USERNAME__*&hash=*__API_KEY__*
+api.php?action=__getAlerts__&value=*__USERNAME__*&type=*__fetchAll__*&hash=*__API_KEY__*
+</pre>
+
+*<a name="getAlerts-examples" href="#getAlerts-examples">Examples</a>:*
+<pre>api.php?action=__getAlerts__&hash=*__Contex:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08__*
+api.php?action=__getAlerts__&type=*__fetchAll__*&hash=*__Contex:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08__*
+api.php?action=__getAlerts__&value=*__JohnDoe__*&hash=*__Contex:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08__*
+api.php?action=__getAlerts__&value=*__JohnDoe__*&type=*__fetchAll__*&hash=*__Contex:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08__*
+api.php?action=__getAlerts__&value=*__JohnDoe__*&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba249__*
+api.php?action=__getAlerts__&value=*__JohnDoe__*&type=*__fetchAll__*&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba249__*
+</pre>
+
+*<a name="getAlerts-response" href="#getAlerts-response">Response</a>:*
+<pre><code>{
+  "alerts": {
+    "563926": {
+      "alert_id": 563926,
+      "alerted_user_id": 1,
+      "content_type": "user",
+      "content_id": 1,
+      "action": "following",
+      "event_date": 1359927097,
+      "view_date": 0,
+      "extra_data": "",
+      "alert_handler_class": "XenForo_AlertHandler_User",
+      "content": {
+        "user_id": 1,
+        "username": "Contex",
+        "email": "me@contex.me",
+        "gender": "",
+        "custom_title": "",
+        "language_id": 1,
+        "style_id": 8,
+        "timezone": "America\/Los_Angeles",
+        "visible": 1,
+        "user_group_id": 3,
+        "secondary_group_ids": "2,4,7",
+        "display_style_group_id": 3,
+        "permission_combination_id": 45,
+        "message_count": 135,
+        "conversations_unread": 0,
+        "register_date": 1308798946,
+        "last_activity": 1359841741,
+        "trophy_points": 28,
+        "alerts_unread": 1,
+        "avatar_date": 1340917178,
+        "avatar_width": 90,
+        "avatar_height": 90,
+        "gravatar": "",
+        "user_state": "valid",
+        "is_moderator": 1,
+        "is_admin": 1,
+        "is_banned": 0,
+        "like_count": 47,
+        "warning_points": 0,
+        "mood_id": 70,
+        "friend_count": 0,
+        "personal_friend_count": 0
+      },
+      "user": {
+        "user_id": 7252,
+        "username": "Jane Doe",
+        "gender": "female",
+        "gravatar": "",
+        "avatar_date": 1359926902
+      },
+      "new": true,
+      "unviewed": true
+    }
+  },
+  "alertHandlers": {
+    "XenForo_AlertHandler_User": {
+      
+    }
+  }
+}</code></pre>
+
+***
+
+h4. <a name="getResource" href="#getResource">getResource</a>
+
+Returns any relevant resource information about the specified by the "*__value__*" arguement.
+
+*NOTE:* Only resource ID's can be used for the "*__value__*" parameter. Resource ID's can be found by using the '<a href="#getResources">getResources</a>' action.
+
+*<a name="getResource-error-codes" href="#getResource-error-codes">Error Codes</a>:*
+
+|_. Error ID |_. Cause of error |
+| "*1*":#error-id-1 | The "value" argument was set but empty |
+| "*3*":#error-id-3 | Neither of the "value" and "hash" arguments were set |
+| "*4*":#error-id-16 | Resource manager was not found |
+
+See "*Error Codes*":#error-codes for more information.
+
+*<a name="getResource-requests" href="#getResource-requests">Requests</a>:*
+<pre>api.php?action=__getResource__&value=*__RESOURCE_ID__*&hash=*__USERNAME:HASH__*
+api.php?action=__getResource__&value=*__RESOURCE_ID__*&hash=*__API_KEY__*
+</pre>
+
+*<a name="getResource-examples" href="#getResource-examples">Examples</a>:*
+<pre>api.php?action=__getAlerts__&value=*__2__*&hash=*__Contex:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08__*
+api.php?action=__getAlerts__&value=*__2__*&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba249__*
+</pre>
+
+*<a name="getResource-response" href="#getResource-response">Response</a>:*
+<pre><code>{
+  "id": 2,
+  "title": "ExampleResource",
+  "author_id": 1,
+  "author_username": "Contex",
+  "state": "visible",
+  "creation_date": 1364352654,
+  "category_id": 3,
+  "version_id": 2,
+  "description_id": 2,
+  "thread_id": 4601,
+  "external_url": "",
+  "price": "0.00",
+  "currency": "",
+  "times_downloaded": 804,
+  "times_rated": 1,
+  "rating_sum": 5,
+  "rating_avg": 5,
+  "rating_weighted": 3.1818182468414,
+  "times_updated": 0,
+  "times_reviewed": 1,
+  "last_update": 1364352654
+}</code></pre>
+
+***
+
+h4. <a name="getResources" href="#getResources">getResources</a>
+
+Returns all the resources in the resource manager, if author is not specified, default (all) is used instead.
+
+*<a name="getResources-error-codes" href="#getResources-error-codes">Error Codes</a>:*
+
+|_. Error ID |_. Cause of error |
+| "*1*":#error-id-1 | The "author" argument was set but empty |
+| "*3*":#error-id-14 | The "hash" argument did not have any resources |
+| "*4*":#error-id-16 | Resource manager was not found |
+
+See "*Error Codes*":#error-codes for more information.
+
+*<a name="getResources-requests" href="#getResources-requests">Requests</a>:*
+<pre>api.php?action=__getResources__&hash=*__USERNAME:HASH__*
+api.php?action=__getResources__&hash=*__API_KEY__*
+api.php?action=__getResources__&author=*__AUTHOR__*&hash=*__USERNAME:HASH__*
+api.php?action=__getResources__&author=*__AUTHOR__*&hash=*__API_KEY__*
+</pre>
+
+*<a name="getResources-examples" href="#getResources-examples">Examples</a>:*
+<pre>api.php?action=__getResources__&hash=*__Contex:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08__*
+api.php?action=__getResources__&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba249__*
+api.php?action=__getResources__&author=*__Contex__*&hash=*__Contex:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08__*
+api.php?action=__getResources__&author=*__Contex__*&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba249__*
+</pre>
+
+*<a name="getResources-response" href="#getResources-response">Response</a>:*
+<pre><code>{
+  "total": 2,
+  "resources": [
+    {
+      "id": 2,
+      "title": "ExampleResource",
+      "author_id": 1,
+      "author_username": "Contex",
+      "state": "visible",
+      "creation_date": 1364352654,
+      "category_id": 3,
+      "version_id": 2,
+      "description_id": 2,
+      "thread_id": 4601,
+      "external_url": "",
+      "price": "0.00",
+      "currency": "",
+      "times_downloaded": 804,
+      "times_rated": 1,
+      "rating_sum": 5,
+      "rating_avg": 5,
+      "rating_weighted": 3.1818182468414,
+      "times_updated": 0,
+      "times_reviewed": 1,
+      "last_update": 1364352654
+    },
+    {
+      "id": 5,
+      "title": "ExampleResource2",
+      "author_id": 2,
+      "author_username": "ExampleUser",
+      "state": "visible",
+      "creation_date": 1364359662,
+      "category_id": 2,
+      "version_id": 5,
+      "description_id": 5,
+      "thread_id": 2449,
+      "external_url": "",
+      "price": "0.00",
+      "currency": "",
+      "times_downloaded": 54,
+      "times_rated": 4,
+      "rating_sum": 20,
+      "rating_avg": 5,
+      "rating_weighted": 3.5714285373688,
+      "times_updated": 0,
+      "times_reviewed": 3,
+      "last_update": 1364359662
+    }
+  ]
+}</code></pre>
