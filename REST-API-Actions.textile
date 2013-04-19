@@ -2,7 +2,7 @@ Here's a complete list of all the different actions and their response.
 
 For these examples I'm using __9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08__ as the user hash and __d8e8fca2dc0f896fd7cb4cb0031ba249__ as the API key.
 
-h2. Summary of actions
+h2. <a name="actions" href="#actions">Summary of actions</a>
 
 |_. Action Name |_. Version Added |_. Summary |
 | "authenticate":#authenticate | 1.0 | Authenticates the user and returns the hash that the user has to use for future requests |
