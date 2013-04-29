@@ -1,9 +1,9 @@
 Here's a complete list of all the different actions and their response.
 
-For these examples I'm using 
-__Contex__ as the username, 
-__9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08__ as the user hash and 
-__d8e8fca2dc0f896fd7cb4cb0031ba249__ as the API key.
+For these examples I'm using these the following values:
+|_. Username | Contex |
+|_. User Hash | 9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08 |
+|_. API Key | d8e8fca2dc0f896fd7cb4cb0031ba249 |
 
 h2. <a name="actions" href="#actions">Summary of actions</a>
 
@@ -328,7 +328,7 @@ api.php?action=__getAvatar__&value=*__USERNAME__*&size=*__SIZE__*&hash=*__API_KE
 </pre>
 
 *<a name="getAvatar-examples" href="#getAvatar-examples">Examples</a>:*
-<pre>api.php?action=__getAvatar__&hash=*__Contex:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08__*
+<pre>api.php?action=__getAvatar__&hash=*__Contex:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15dc15b0f00a08__*
 api.php?action=__getAvatar__&size=*__M__*&hash=*__Contex:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08__*
 api.php?action=__getAvatar__&value=*__Contex__*&hash=*__Contex:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08__*
 api.php?action=__getAvatar__&value=*__Contex__*&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba249__*
@@ -339,6 +339,46 @@ api.php?action=__getAvatar__&value=*__Contex__*&size=*__M__*&hash=*__d8e8fca2dc0
 *<a name="getAvatar-response" href="#getAvatar-response">Response</a>:*
 <pre><code>{
   "avatar": "http:\/\/www.xenapi.net\/data\/avatars\/m\/0\/1.jpg?1363566951"
+}</code></pre>
+
+***
+
+h4. <a name="getGroup" href="#getGroup">getGroup</a>
+
+Returns any relevant group information about the specified by the "*__value__*" argument.
+
+*NOTE:* Only group titles, user titles and group ID's can be used for the "*__value__*" parameter.
+
+*<a name="getGroup-error-codes" href="#getGroup-error-codes">Error Codes</a>:*
+
+|_. Error ID |_. Cause of error |
+| "*1*":#error-id-1 | The "value" argument was set but empty |
+| "*3*":#error-id-3 | Neither of the "value" and "hash" arguments were set |
+| "*4*":#error-id-7 | The "VALUE" argument is not a valid group title/group id |
+
+See "*Error Codes*":#error-codes for more information.
+
+*<a name="getGroup-requests" href="#getGroup-requests">Requests</a>:*
+<pre>api.php?action=__getGroup__&value=__GROUP_ID__&hash=*__USERNAME:HASH__*
+api.php?action=__getGroup__&value=__GROUP_ID__&hash=*__API_KEY__*
+api.php?action=__getGroup__&value=__GROUP_TITLE__&hash=*__USERNAME:HASH__*
+api.php?action=__getGroup__&value=__GROUP_TITLE__&hash=*__API_KEY__*
+</pre>
+
+*<a name="getGroup-examples" href="#getGroup-examples">Examples</a>:*
+<pre>api.php?action=__getGroup__&value=__2__&hash=*__Contex:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08__*
+api.php?action=__getGroup__&value=__2__&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba249__*
+api.php?action=__getGroup__&value=__Registered__&hash=*__Contex:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08__*
+api.php?action=__getGroup__&value=__Registered__&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba249__*
+</pre>
+
+*<a name="getGroup-response" href="#getGroup-response">Response</a>:*
+<pre><code>{
+  "user_group_id": 2,
+  "title": "Registered",
+  "display_style_priority": 0,
+  "username_css": "",
+  "user_title": ""
 }</code></pre>
 
 ***
