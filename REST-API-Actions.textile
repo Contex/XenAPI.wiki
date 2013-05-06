@@ -8,18 +8,20 @@ For these examples I'm using these the following values:
 
 h2. <a name="actions" href="#actions">Summary of actions</a>
 
-|_. Action Name |_. Version Added |_. Summary |
-| "authenticate":#authenticate | 1.0 | Authenticates the user and returns the hash that the user has to use for future requests |
-| "getAddon":#getAddon | 1.2 | Returns any relevant information about the specified addon |
-| "getAddons":#getAddons | 1.2 | Returns a list of the installed addons |
-| "getActions":#getActions | 1.0 | Returns a list of all the available actions and their permission levels |
-| "getAlerts":#getAlerts | 1.1 | Returns the alerts of the specified user |
-| "getAvatar":#getAvatar | 1.0 | Returns the avatar of the specified user |
-| "getGroup":#getGroup| 1.0 | Returns any relevant information about the specified group |
-| "getResource":#getResource | 1.2 | Returns any relevant information about the specified resource |
-| "getResources":#getResources | 1.2 | Returns a list of the resources |
-| "getUser":#getUser | 1.0 | Returns any relevant information about the specified user |
-| "getUsers":#getUsers | 1.0 | Searches through the usernames depending on the input |
+|_. Action Name |_. Version Added |_. "Parameters Supported":#additional-parameters |_. Summary |
+| "authenticate":#authenticate | 1.0 | "performance":#parameter-performance | Authenticates the user and returns the hash that the user has to use for future requests |
+| "getAddon":#getAddon | 1.2 | "performance":#parameter-performance | Returns any relevant information about the specified addon |
+| "getAddons":#getAddons | 1.2 | "performance":#parameter-performance | Returns a list of the installed addons |
+| "getActions":#getActions | 1.0 | "performance":#parameter-performance | Returns a list of all the available actions and their permission levels |
+| "getAlerts":#getAlerts | 1.1 | "performance":#parameter-performance | Returns the alerts of the specified user |
+| "getAvatar":#getAvatar | 1.0 | "performance":#parameter-performance | Returns the avatar of the specified user |
+| "getGroup":#getGroup| 1.0 | "performance":#parameter-performance | Returns any relevant information about the specified group |
+| "getResource":#getResource | 1.2 | "performance":#parameter-performance | Returns any relevant information about the specified resource |
+| "getResources":#getResources | 1.2 | "performance":#parameter-performance | Returns a list of the resources |
+| "getUser":#getUser | 1.0 | "performance":#parameter-performance | Returns any relevant information about the specified user |
+| "getUsers":#getUsers | 1.0 | "performance":#parameter-performance, "order_by":#parameter-order_by, "order":#parameter-order, "limit":#parameter-limit | Searches through the usernames depending on the input |
+| "getThread":#getThread | 1.3 | "performance":#parameter-performance | Seturns any relevant information about the specified thread |
+| "getThreads":#getThreads | 1.3 | "performance":#parameter-performance | Returns a list of threads |
 
 h2. <a name="error-codes" href="#error-codes">Error Codes</a>
 
@@ -32,7 +34,7 @@ h2. <a name="error-codes" href="#error-codes">Error Codes</a>
 | "*5*":#error-id-5 | <a name="error-id-5" />Authentication error: "{ERROR}" |
 | "*6*":#error-id-6 | <a name="error-id-6" />"{ERROR}" is not a valid hash |
 | "*7*":#error-id-7 | <a name="error-id-7" />No group found with the argument: "{ERROR}" |
-| "*8*":#error-id-8 | <a name="error-id-8" />You do not have permissions to use the "{ERROR}" action |
+| "*8*":#error-id-8 | <a name="error-id-8" />PLACEHOLDER |
 | "*9*":#error-id-9 | <a name="error-id-9" />You are not permitted to use the "{ERROR}" action on others (remove the value argument) |
 | "*10*":#error-id-10 | <a name="error-id-10" />You do not have permission to use the "{ERROR}" action |
 | "*11*":#error-id-11 | <a name="error-id-11" />"{ERROR}" is a supported action but there is no code for it yet |
@@ -42,6 +44,134 @@ h2. <a name="error-codes" href="#error-codes">Error Codes</a>
 | "*15*":#error-id-15 | <a name="error-id-15" />Could not find a resource with ID "{ERROR}" |
 | "*16*":#error-id-16 | <a name="error-id-16" />Could not find a required model to perform this request: "{ERROR}" |
 | "*17*":#error-id-17 | <a name="error-id-17" />The API key has not been changed, make sure you use another API key before using this API. |
+| "*17*":#error-id-18 | <a name="error-id-18" />"{ERROR} is a unknown permission name, the request was terminated. |
+| "*17*":#error-id-19 | <a name="error-id-19" />Could not find a thread with ID "{ERROR}". |
+| "*17*":#error-id-20 | <a name="error-id-20" />You do not have permissions to view {ERROR}. |
+| "*17*":#error-id-21 | <a name="error-id-21" />The "{ERROR}" argument has to be a number. |
+| "*17*":#error-id-22 | <a name="error-id-22" />The argument for "order_by", "{ERROR}", was not found in the list available order by list: "({ERROR2})". |
+
+h2. <a name="additional-parameters" href="#additional-parameters">Additional Parameters</a>
+
+Additional parameters are parameters that can be added to each action.
+Note that some actions might not support the parameter, for more information check the <a href="#actions">additional parameters list</a> for each action.
+
+h4. <a name="parameter-performance" href="#parameter-performance">performance</a>
+
+Adds performance related variables to the response.
+
+*<a name="parameter-performance-request" href="#parameter-performance-request">Request</a>:* api.php?performance
+*<a name="parameter-performance-response" href="#parameter-performance-response">Response</a>:*
+<pre><code>{
+  "error": 3,
+  "message": "Missing argument: \"hash\"",
+  "execution_time": 0.0040709972381592
+}</code></pre>
+
+h4. <a name="parameter-order_by" href="#parameter-order_by">order_by</a>
+
+Orders the results with the "order_by" parameter, check each action for more information about available order_by values.
+
+*NOTE:* The value of the "order_by" parameter will be added to the response.
+
+*<a name="parameter-order_by-error-codes" href="#parameter-order_by-error-codes">Error Codes</a>:*
+
+|_. Error ID |_. Cause of error |
+| "*1*":#error-id-1 | The "order_by" parameter was set but empty |
+| "*22*":#error-id-22 | The "order_by" parameter was not found in the list of supported order_by parameters |
+
+See "*Error Codes*":#error-codes for more information.
+
+*<a name="parameter-order_by-requests" href="#parameter-order_by-requests">Requests</a>:*
+<pre>api.php?action=__ACTION__&value=__VALUE__&hash=*__USERNAME:HASH__*&order_by=*__FIELD__*
+api.php?action=__ACTION__&value=__VALUE__&hash=*__API_KEY__*&order_by=*__FIELD__*
+</pre>
+
+*<a name="parameter-order_by-examples" href="#parameter-order_by-examples">Examples</a>:*
+<pre>api.php?action=__getUsers__&value=__Cont*__&hash=*__Contex:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08__*&order_by=*__message_count__*
+api.php?action=__getUsers__&value=__Cont*__&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba249__*&order_by=*__message_count__*
+</pre>
+
+*<a name="parameter-order_by-response" href="#parameter-order_by-response">Response</a>:*
+<pre><code>[
+  {
+    "user_id": 1,
+    "username": "Contex",
+    "message_count": 591
+  },
+  {
+    "user_id": 3,
+    "username": "ContexTest",
+    "message_count": 5
+  }
+]</code></pre>
+
+h4. <a name="parameter-order" href="#parameter-order">order</a>
+
+Orders the results with by the "order" parameter.
+
+*NOTE:* This parameter requires the <a href="#parameter-order_by">order_by</a> parameter to be used as well, it will be ignored otherwise.
+        The value for the "order" parameter will default back to "descending" if an invalid value is requested.
+
+<a name="parameter-order-options" href="#getAddons-parameter-order">Options for the "*__order__*" argument are:</a>
+* *d*/*desc*/*descending*: Orders the results in a descending order (10 -> 0).
+* *a*/*asc*/*ascending*:   Orders the results in a ascending order (0 -> 10).
+
+*<a name="parameter-order-requests" href="#parameter-order-requests">Requests</a>:*
+<pre>api.php?action=__ACTION__&value=__VALUE__&hash=*__USERNAME:HASH__*&order_by=*__FIELD__*&order=*__ORDER__*
+api.php?action=__ACTION__&value=__VALUE__&hash=*__API_KEY__*&order_by=*__FIELD__*&order=*__ORDER__*
+</pre>
+
+*<a name="parameter-order-examples" href="#parameter-order-examples">Examples</a>:*
+<pre>api.php?action=__getUsers__&value=__Cont*__&hash=*__Contex:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08__*&order_by=*__message_count__*&order=*__ASC__*
+api.php?action=__getUsers__&value=__Cont*__&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba249__*&order_by=*__message_count__*&order=*__ASC__*
+</pre>
+
+*<a name="parameter-order-response" href="#parameter-order-response">Response</a>:*
+<pre><code>[
+  {
+    "user_id": 3,
+    "username": "ContexTest",
+    "message_count": 5
+  },
+  {
+    "user_id": 1,
+    "username": "Contex",
+    "message_count": 591
+  }
+]</code></pre>
+
+h4. <a name="parameter-limit" href="#parameter-limit">limit</a>
+
+Adds a limit of how many results should be returned.
+
+*NOTE:* Default value for the limit is 0, meaning all the results.
+
+*<a name="parameter-limit-error-codes" href="#parameter-limit-error-codes">Error Codes</a>:*
+
+|_. Error ID |_. Cause of error |
+| "*1*":#error-id-1 | The "limit" parameter was set but empty |
+| "*21*":#error-id-21 | The "limit" parameter was not a number |
+
+See "*Error Codes*":#error-codes for more information.
+
+*<a name="parameter-limit-requests" href="#parameter-limit-requests">Requests</a>:*
+<pre>api.php?action=__ACTION__&value=__VALUE__&hash=*__USERNAME:HASH__*&limit=*__LIMIT__*
+api.php?action=__ACTION__&value=__VALUE__&hash=*__API_KEY__*&limit=*__LIMIT__*
+</pre>
+
+*<a name="parameter-limit-examples" href="#parameter-limit-examples">Examples</a>:*
+<pre>api.php?action=__getUsers__&value=__Cont*__&hash=*__Contex:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08__*&limit=*__1__*
+api.php?action=__getUsers__&value=__Cont*__&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba249__*&limit=*__1__*
+</pre>
+
+*<a name="parameter-limit-response" href="#parameter-limit-response">Response</a>:*
+<pre><code>[
+  {
+    "user_id": 1,
+    "username": "Contex",
+    "message_count": 591
+  }
+]</code></pre>
 
 h2. More information about each action
 
@@ -76,7 +206,7 @@ Returns any relevant addon information about the specified by the "*__value__*" 
 
 *NOTE:* Only addon ID's can be used for the "*__value__*" parameter. Addon ID's can be found by using the '<a href="#getAddons">getAddons</a>' action.
 
-*<a name="getAlerts-error-codes" href="#getAlerts-error-codes">Error Codes</a>:*
+*<a name="getAddon-error-codes" href="#getAddon-error-codes">Error Codes</a>:*
 
 |_. Error ID |_. Cause of error |
 | "*1*":#error-id-1 | The "value" argument was set but empty |
@@ -405,8 +535,8 @@ api.php?action=__getResource__&value=*__RESOURCE_ID__*&hash=*__API_KEY__*
 </pre>
 
 *<a name="getResource-examples" href="#getResource-examples">Examples</a>:*
-<pre>api.php?action=__getAlerts__&value=*__2__*&hash=*__Contex:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08__*
-api.php?action=__getAlerts__&value=*__2__*&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba249__*
+<pre>api.php?action=__getResource__&value=*__2__*&hash=*__Contex:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08__*
+api.php?action=__getResource__&value=*__2__*&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba249__*
 </pre>
 
 *<a name="getResource-response" href="#getResource-response">Response</a>:*
@@ -588,7 +718,7 @@ api.php?action=__getUser__&value=*__1__*&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba24
   "mood_id": 20,
   "friend_count": 1,
   "personal_friend_count": 0
-}</code></pre
+}</code></pre>
 
 ***
 
@@ -607,6 +737,20 @@ Asterisk (*) can be used as a wildcard.
 | "*4*":#error-id-4 | The "value" argument is not a registered user |
 
 See "*Error Codes*":#error-codes for more information.
+
+*<a name="getUsers-additional-parameters" href="#getUsers-additional-parameters">Additional Parameters</a>:*
+
+<a name="getUsers-parameters-order_by" href="#getUsers-parameters-order_by">order_by:</a>
+
+|_. Parameter Value |_. Summary |
+| "*user_id*":#getUsers-parameters-order_by-user_id | <a name="getUsers-parameters-order_by-user_id" />The ID of the user. |
+| "*message_count*":#getUsers-parameters-order_by-message_count | <a name="getUsers-parameters-order_by-message_count" />Amount of posts/messagse. |
+| "*conversations_unread*":#getUsers-parameters-order_by-conversations_unread | <a name="getUsers-parameters-order_by-conversations_unread" />Amount of unread conversations. |
+| "*trophy_points*":#getUsers-parameters-order_by-trophy_points |  <a name="getUsers-parameters-order_by-trophy_points" />Amount of trophy points. |
+| "*alerts_unread*":#getUsers-parameters-order_by-alerts_unread | <a name="getUsers-parameters-order_by-alerts_unread" />Amount of unread alerts. |
+| "*like_count*":#getUsers-parameters-order_by-like_count | <a name="getUsers-parameters-order_by-like_count" />Amount of likes. |
+
+See "*Additional Parameters*":#additional-parameters for more information.
 
 *<a name="getUsers-requests" href="#getUsers-requests">Requests</a>:*
 <pre>api.php?action=__getUsers__&value=__USERNAME__&hash=*__USERNAME:HASH__*
@@ -627,11 +771,66 @@ api.php?action=__getUsers__&value=__C*__&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba24
 </pre>
 
 *<a name="getUsers-response" href="#getUsers-response">Response</a>:*
-<pre><code>{[
+<pre><code>[
   {
+    "user_id": 1,
     "username": "Contex"
   },
   {
+    "user_id": 2,
     "username": "ContexTest"
   }
 ]</code></pre>
+
+***
+
+h4. <a name="getThread" href="#getThread">getThread</a>
+
+Returns any relevant thread information about the specified by the "*__value__*" argument.
+
+*NOTE:* Only addon ID's can be used for the "*__value__*" parameter. Addon ID's can be found by using the '<a href="#getAddons">getAddons</a>' action.
+
+*<a name="getThread-error-codes" href="#getThread-error-codes">Error Codes</a>:*
+
+|_. Error ID |_. Cause of error |
+| "*1*":#error-id-1 | The "value" argument was set but empty |
+| "*3*":#error-id-3 | Neither of the "value" and "hash" arguments were set |
+| "*19*":#error-id-19 | The "value" thread could not be found |
+| "*20*":#error-id-20 | The "value" thread was found but the user has no permission to view the thread |
+
+See "*Error Codes*":#error-codes for more information.
+
+*<a name="getThread-requests" href="#getThread-requests">Requests</a>:*
+<pre>api.php?action=__getThread__&value=*__THREAD_ID__*&hash=*__USERNAME:HASH__*
+api.php?action=__getThread__&value=*__THREAD_ID__*&hash=*__API_KEY__*
+</pre>
+
+*<a name="getThread-examples" href="#getThread-examples">Examples</a>:*
+<pre>api.php?action=__getThread__&value=*__1337__*&hash=*__Contex:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08__*
+api.php?action=__getThread__&value=*__1337__*&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba249__*
+</pre>
+
+*<a name="getThread-response" href="#getThread-response">Response</a>:*
+<pre><code>{
+  "thread_id": 1337,
+  "node_id": 49,
+  "title": "Example Title!",
+  "reply_count": 30,
+  "view_count": 5552,
+  "user_id": 1,
+  "username": "Contex",
+  "post_date": 1364753569,
+  "sticky": 1,
+  "discussion_state": "visible",
+  "discussion_open": 1,
+  "discussion_type": "",
+  "first_post_id": 311155,
+  "first_post_likes": 3,
+  "last_post_date": 1367780682,
+  "last_post_id": 347382,
+  "last_post_user_id": 2,
+  "last_post_username": "ContextTest",
+  "prefix_id": 0
+}</code></pre>
+
+***
