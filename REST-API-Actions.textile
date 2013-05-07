@@ -878,15 +878,12 @@ See "*Error Codes*":#error-codes for more information.
 Allows to order the response by a specific field.
 
 |_. Parameter Value |_. Summary |
-| "*user_id*":#getThreads-parameters-order_by-user_id | <a name="getUsers-parameters-order_by-user_id" />The ID of the user. |
-| "*message_count*":#getUsers-parameters-order_by-message_count | <a name="getUsers-parameters-order_by-message_count" />Amount of posts/messagse. |
-| "*conversations_unread*":#getUsers-parameters-order_by-conversations_unread | <a name="getUsers-parameters-order_by-conversations_unread" />Amount of unread conversations. |
-| "*register_date*":#getUsers-parameters-order_by-register_date |  <a name="getUsers-parameters-order_by-register_date" />Registration date. |
-| "*last_activity*":#getUsers-parameters-order_by-last_activity |  <a name="getUsers-parameters-order_by-last_activity" />Last activity date. |
-| "*trophy_points*":#getUsers-parameters-order_by-trophy_points |  <a name="getUsers-parameters-order_by-trophy_points" />Amount of trophy points. |
-| "*alerts_unread*":#getUsers-parameters-order_by-alerts_unread | <a name="getUsers-parameters-order_by-alerts_unread" />Amount of unread alerts. |
-| "*like_count*":#getUsers-parameters-order_by-like_count | <a name="getUsers-parameters-order_by-like_count" />Amount of likes. |
-
+| "*title*":#getThreads-parameters-order_by-title | <a name="getUsers-parameters-order_by-title" />Thread title. |
+| "*post_date*":#getUsers-parameters-order_by-post_date | <a name="getUsers-parameters-order_by-post_date" />Post date. |
+| "*view_count*":#getUsers-parameters-order_by-view_count | <a name="getUsers-parameters-order_by-view_count" />Amount of views. |
+| "*reply_count*":#getUsers-parameters-order_by-reply_count |  <a name="getUsers-parameters-order_by-reply_count" />Amount of replies. |
+| "*first_post_likes*":#getUsers-parameters-order_by-first_post_likes |  <a name="getUsers-parameters-order_by-first_post_likes" />Amount of likes in the first post. |
+| "*last_post_date*":#getUsers-parameters-order_by-last_post_date |  <a name="getUsers-parameters-order_by-last_post_date" />Last post date. |
 <a name="getThreads-parameters-author" href="#getThreads-parameters-author">author:</a>
 
 Grabs all the threads made by a specific user.
