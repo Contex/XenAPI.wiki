@@ -13,15 +13,15 @@ h2. <a name="actions" href="#actions">Summary of actions</a>
 | "getAddon":#getAddon | 1.2 | "performance":#parameter-performance | Returns any relevant information about the specified addon |
 | "getAddons":#getAddons | 1.2 | "performance":#parameter-performance | Returns a list of the installed addons |
 | "getActions":#getActions | 1.0 | "performance":#parameter-performance | Returns a list of all the available actions and their permission levels |
-| "getAlerts":#getAlerts | 1.1 | "performance":#parameter-performance | Returns the alerts of the specified user |
-| "getAvatar":#getAvatar | 1.0 | "performance":#parameter-performance | Returns the avatar of the specified user |
+| "getAlerts":#getAlerts | 1.1 | "performance":#parameter-performance, "grab_as":#parameter-grab_as | Returns the alerts of the specified user |
+| "getAvatar":#getAvatar | 1.0 | "performance":#parameter-performance, "grab_as":#parameter-grab_as | Returns the avatar of the specified user |
 | "getGroup":#getGroup| 1.0 | "performance":#parameter-performance | Returns any relevant information about the specified group |
 | "getResource":#getResource | 1.2 | "performance":#parameter-performance | Returns any relevant information about the specified resource |
 | "getResources":#getResources | 1.2 | "performance":#parameter-performance | Returns a list of the resources |
-| "getUser":#getUser | 1.0 | "performance":#parameter-performance | Returns any relevant information about the specified user |
+| "getUser":#getUser | 1.0 | "performance":#parameter-performance, "grab_as":#parameter-grab_as | Returns any relevant information about the specified user |
 | "getUsers":#getUsers | 1.0 | "performance":#parameter-performance, "order_by":#parameter-order_by, "order":#parameter-order, "limit":#parameter-limit | Searches through the usernames depending on the input |
-| "getThread":#getThread | 1.3 | "performance":#parameter-performance | Seturns any relevant information about the specified thread |
-| "getThreads":#getThreads | 1.3 | "performance":#parameter-performance | Returns a list of threads |
+| "getThread":#getThread | 1.3 | "performance":#parameter-performance, "grab_as":#parameter-grab_as | Seturns any relevant information about the specified thread |
+| "getThreads":#getThreads | 1.3 | "performance":#parameter-performance, "grab_as":#parameter-grab_as, "order_by":#parameter-order_by, "order":#parameter-order, "limit":#parameter-limit | Returns a list of threads |
 
 h2. <a name="error-codes" href="#error-codes">Error Codes</a>
 
@@ -30,10 +30,10 @@ h2. <a name="error-codes" href="#error-codes">Error Codes</a>
 | "*1*":#error-id-1 | <a name="error-id-1" />Argument: "{ERROR}", is empty/missing a value |
 | "*2*":#error-id-2 | <a name="error-id-2" />"{ERROR}", is not a supported action |
 | "*3*":#error-id-3 | <a name="error-id-3" />Missing argument: "{ERROR}" |
-| "*4*":#error-id-4 | <a name="error-id-4" />No user found with the argument: "{ERROR}" |
+| "*4*":#error-id-4 | <a name="error-id-4" />{ERROR} found with the argument: "{ERROR2}" |
 | "*5*":#error-id-5 | <a name="error-id-5" />Authentication error: "{ERROR}" |
-| "*6*":#error-id-6 | <a name="error-id-6" />"{ERROR}" is not a valid hash |
-| "*7*":#error-id-7 | <a name="error-id-7" />No group found with the argument: "{ERROR}" |
+| "*6*":#error-id-6 | <a name="error-id-6" />"{ERROR}" is not a valid {ERROR2} |
+| "*7*":#error-id-7 | <a name="error-id-7" />PLACEHOLDER |
 | "*8*":#error-id-8 | <a name="error-id-8" />PLACEHOLDER |
 | "*9*":#error-id-9 | <a name="error-id-9" />You are not permitted to use the "{ERROR}" action on others (remove the value argument) |
 | "*10*":#error-id-10 | <a name="error-id-10" />You do not have permission to use the "{ERROR}" action |
@@ -45,7 +45,7 @@ h2. <a name="error-codes" href="#error-codes">Error Codes</a>
 | "*16*":#error-id-16 | <a name="error-id-16" />Could not find a required model to perform this request: "{ERROR}" |
 | "*17*":#error-id-17 | <a name="error-id-17" />The API key has not been changed, make sure you use another API key before using this API. |
 | "*18*":#error-id-18 | <a name="error-id-18" />"{ERROR} is a unknown permission name, the request was terminated. |
-| "*19":#error-id-19 | <a name="error-id-19" />Could not find a thread with ID "{ERROR}". |
+| "*19*":#error-id-19 | <a name="error-id-19" />Could not find a thread with ID "{ERROR}". |
 | "*20*":#error-id-20 | <a name="error-id-20" />You do not have permissions to view {ERROR}. |
 | "*21*":#error-id-21 | <a name="error-id-21" />The "{ERROR}" argument has to be a number. |
 | "*22*":#error-id-22 | <a name="error-id-22" />The argument for "order_by", "{ERROR}", was not found in the list available order by list: "({ERROR2})". |
@@ -54,6 +54,20 @@ h2. <a name="additional-parameters" href="#additional-parameters">Additional Par
 
 Additional parameters are parameters that can be added to each action.
 Note that some actions might not support the parameter, for more information check the <a href="#actions">additional parameters list</a> for each action.
+
+h4. <a name="parameter-grab_as" href="#parameter-grab_as">grab_as</a>
+
+Allows to grab the action as another user.
+
+*NOTE:* This parameter gets ignored if an API key is not used. Usernames, emails and user ID's can be used for the *grab_as* parameter.
+
+*<a name="parameter-grab_as-request" href="#parameter-grab_as-request">Request</a>:*
+<pre>api.php?action=__ACTION__&hash=*__API_KEY__*&grab_as=*__USERNAME__*
+</pre>
+
+*<a name="parameter-grab_as-example" href="#parameter-grab_as-example">Example</a>:*
+<pre>api.php?action=__getAlerts__&hash=*____d8e8fca2dc0f896fd7cb4cb0031ba249____*&grab_as=*__Contex__*
+</pre>
 
 h4. <a name="parameter-performance" href="#parameter-performance">performance</a>
 
@@ -112,7 +126,7 @@ Orders the results with by the "order" parameter.
 *NOTE:* This parameter requires the <a href="#parameter-order_by">order_by</a> parameter to be used as well, it will be ignored otherwise.
         The value for the "order" parameter will default back to "descending" if an invalid value is requested.
 
-<a name="parameter-order-options" href="#getAddons-parameter-order">Options for the "*__order__*" argument are:</a>
+<a name="parameter-order-options" href="#getAddons-parameter-order">Options for the "*__order__*" parameter are:</a>
 * *d*/*desc*/*descending*: Orders the results in a descending order (10 -> 0).
 * *a*/*asc*/*ascending*:   Orders the results in a ascending order (0 -> 10).
 
@@ -182,11 +196,11 @@ Authenticates the user and returns the hash that the user has to use for future 
 *<a name="authenticate-error-codes" href="#authenticate-error-codes">Error Codes</a>:*
 
 |_. Error ID |_. Cause of error |
-| "*1*":#error-id-1 | The "username" argument was set but empty |
-| "*1*":#error-id-1 | The "password" argument was set but empty |
-| "*3*":#error-id-3 | The "username" argument was not set |
-| "*3*":#error-id-3 | The "password" argument was not set |
-| "*4*":#error-id-4 | The "username" argument is not a registered user |
+| "*1*":#error-id-1 | The "username" parameter was set but empty |
+| "*1*":#error-id-1 | The "password" parameter was set but empty |
+| "*3*":#error-id-3 | The "username" parameter was not set |
+| "*3*":#error-id-3 | The "password" parameter was not set |
+| "*4*":#error-id-4 | The "username" parameter is not a registered user |
 | "*5*":#error-id-5 | Wrong username or password |
 
 See "*Error Codes*":#error-codes for more information.
@@ -202,16 +216,16 @@ See "*Error Codes*":#error-codes for more information.
 
 h4. <a name="getAddon" href="#getAddon">getAddon</a>
 
-Returns any relevant addon information about the specified by the "*__value__*" argument.
+Returns any relevant addon information about the specified by the "*__value__*" parameter.
 
 *NOTE:* Only addon ID's can be used for the "*__value__*" parameter. Addon ID's can be found by using the '<a href="#getAddons">getAddons</a>' action.
 
 *<a name="getAddon-error-codes" href="#getAddon-error-codes">Error Codes</a>:*
 
 |_. Error ID |_. Cause of error |
-| "*1*":#error-id-1 | The "value" argument was set but empty |
-| "*3*":#error-id-3 | Neither of the "value" and "hash" arguments were set |
-| "*4*":#error-id-13 | The "value" argument is not installed |
+| "*1*":#error-id-1 | The "value" parameter was set but empty |
+| "*3*":#error-id-3 | Neither of the "value" and "hash" parameters were set |
+| "*4*":#error-id-13 | The "value" parameter is not installed |
 
 See "*Error Codes*":#error-codes for more information.
 
@@ -240,7 +254,7 @@ h4. <a name="getAddons" href="#getAddons">getAddons</a>
 
 Returns all the installed addons, if type is not specified, default (all) is used instead.
 
-<a name="getAddons-options" href="#getAddons-options">Options for the "*__type__*" argument are:</a>
+<a name="getAddons-options" href="#getAddons-options">Options for the "*__type__*" parameter are:</a>
 * *all*:      This is default, and will return all the addons, ignoring if they are installed or not.
 * *enabled*:  Fetches all the addons that are enabled, ignoring the disabled ones.
 * *disabled*: Fetches all the addons that are disabled, ignoring the enabled ones.
@@ -248,8 +262,8 @@ Returns all the installed addons, if type is not specified, default (all) is use
 *<a name="getAddons-error-codes" href="#getAddons-error-codes">Error Codes</a>:*
 
 |_. Error ID |_. Cause of error |
-| "*1*":#error-id-1 | The "type" argument was set but empty |
-| "*3*":#error-id-3 | The "hash" argument was an API key but the "type" argument was not set |
+| "*1*":#error-id-1 | The "type" parameter was set but empty |
+| "*3*":#error-id-3 | The "hash" parameter was an API key but the "type" parameter was not set |
 
 See "*Error Codes*":#error-codes for more information.
 
@@ -323,9 +337,9 @@ h4. <a name="getAlerts" href="#getAlerts">getAlerts</a>
 
 Grabs the alerts from the specified user, if type is not specified, default (recent alerts) is used instead.
 
-*NOTE:* The "*__value__*" argument will only work for the user itself and not on others users unless the permission argument for the  "getalerts" action is changed (default permission: private).
+*NOTE:* The "*__value__*" parameter will only work for the user itself and not on others users unless the permission parameter for the "getalerts" action is changed (default permission: private).
 
-<a name="getAlerts-options" href="#getAlerts-options">Options for the "*__type__*" argument are:</a>
+<a name="getAlerts-options" href="#getAlerts-options">Options for the "*__type__*" parameter are:</a>
 * *fetchPopupItems*: Fetch alerts viewed in the last options:alertsPopupExpiryHours hours.
 * *fetchRecent*:     Fetch alerts viewed in the last options:alertExpiryDays days.
 * *fetchAll*:        Fetch alerts regardless of their view_date.
@@ -335,11 +349,11 @@ For more information, see /library/XenForo/Model/Alert.php.
 *<a name="getAlerts-error-codes" href="#getAlerts-error-codes">Error Codes</a>:*
 
 |_. Error ID |_. Cause of error |
-| "*1*":#error-id-1 | The "value" argument was set but empty |
-| "*1*":#error-id-1 | The "type" argument was set but empty |
-| "*3*":#error-id-3 | Neither of the "value" and "hash" arguments were set |
-| "*3*":#error-id-3 | The "hash" argument was an API key but the "value" argument was not set |
-| "*4*":#error-id-4 | The "value" argument was not a valid user (not registered) |
+| "*1*":#error-id-1 | The "value" parameter was set but empty |
+| "*1*":#error-id-1 | The "type" parameter was set but empty |
+| "*3*":#error-id-3 | Neither of the "value" and "hash" parameters were set |
+| "*3*":#error-id-3 | The "hash" parameter was an API key but the "value" parameter was not set |
+| "*4*":#error-id-4 | The "value" parameter was not a valid user (not registered) |
 
 See "*Error Codes*":#error-codes for more information.
 
@@ -430,9 +444,9 @@ api.php?action=__getAlerts__&value=*__JohnDoe__*&type=*__fetchAll__*&hash=*__d8e
 
 h4. <a name="getAvatar" href="#getAvatar">getAvatar</a>
 
-Returns the avatar of user specified by the "*__value__*" argument, if *__size__* is not specified or unknown, default (medium) is used instead.
+Returns the avatar of user specified by the "*__value__*" parameter, if *__size__* is not specified or unknown, default (medium) is used instead.
 
-<a name="getAvatar-options" href="#getAvatar-options">Options for the "*__size__*" argument are:</a>
+<a name="getAvatar-options" href="#getAvatar-options">Options for the "*__size__*" parameter are:</a>
 * *s*: Small avatar (48px * 48px)
 * *m*: Medium avatar (96px * 96px)
 * *l*: Large avatar (192px * 192px)
@@ -442,10 +456,10 @@ Returns the avatar of user specified by the "*__value__*" argument, if *__size__
 *<a name="getAvatar-error-codes" href="#getAvatar-error-codes">Error Codes</a>:*
 
 |_. Error ID |_. Cause of error |
-| "*1*":#error-id-1 | The "value" argument was set but empty |
-| "*1*":#error-id-1 | The "size" argument was set but empty |
-| "*3*":#error-id-3 | Neither of the "value" and "hash" arguments were set |
-| "*4*":#error-id-4 | The "value" argument is not a registered user |
+| "*1*":#error-id-1 | The "value" parameter was set but empty |
+| "*1*":#error-id-1 | The "size" parameter was set but empty |
+| "*3*":#error-id-3 | Neither of the "value" and "hash" parameters were set |
+| "*4*":#error-id-4 | The "value" parameter is not a registered user |
 
 See "*Error Codes*":#error-codes for more information.
 
@@ -476,16 +490,16 @@ api.php?action=__getAvatar__&value=*__Contex__*&size=*__M__*&hash=*__d8e8fca2dc0
 
 h4. <a name="getGroup" href="#getGroup">getGroup</a>
 
-Returns any relevant group information about the specified by the "*__value__*" argument.
+Returns any relevant group information about the specified by the "*__value__*" parameter.
 
 *NOTE:* Only group titles, user titles and group ID's can be used for the "*__value__*" parameter.
 
 *<a name="getGroup-error-codes" href="#getGroup-error-codes">Error Codes</a>:*
 
 |_. Error ID |_. Cause of error |
-| "*1*":#error-id-1 | The "value" argument was set but empty |
-| "*3*":#error-id-3 | Neither of the "value" and "hash" arguments were set |
-| "*4*":#error-id-7 | The "VALUE" argument is not a valid group title/group id |
+| "*1*":#error-id-1 | The "value" parameter was set but empty |
+| "*3*":#error-id-3 | Neither of the "value" and "hash" parameters were set |
+| "*4*":#error-id-7 | The "value" parameter is not a valid group title/group id |
 
 See "*Error Codes*":#error-codes for more information.
 
@@ -516,15 +530,15 @@ api.php?action=__getGroup__&value=__Registered__&hash=*__d8e8fca2dc0f896fd7cb4cb
 
 h4. <a name="getResource" href="#getResource">getResource</a>
 
-Returns any relevant resource information about the specified by the "*__value__*" argument.
+Returns any relevant resource information about the specified by the "*__value__*" parameter.
 
 *NOTE:* Only resource ID's can be used for the "*__value__*" parameter. Resource ID's can be found by using the '<a href="#getResources">getResources</a>' action.
 
 *<a name="getResource-error-codes" href="#getResource-error-codes">Error Codes</a>:*
 
 |_. Error ID |_. Cause of error |
-| "*1*":#error-id-1 | The "value" argument was set but empty |
-| "*3*":#error-id-3 | Neither of the "value" and "hash" arguments were set |
+| "*1*":#error-id-1 | The "value" parameter was set but empty |
+| "*3*":#error-id-3 | Neither of the "value" and "hash" parameters were set |
 | "*4*":#error-id-16 | Resource manager was not found |
 
 See "*Error Codes*":#error-codes for more information.
@@ -573,8 +587,8 @@ Returns all the resources in the resource manager, if author is not specified, d
 *<a name="getResources-error-codes" href="#getResources-error-codes">Error Codes</a>:*
 
 |_. Error ID |_. Cause of error |
-| "*1*":#error-id-1 | The "author" argument was set but empty |
-| "*3*":#error-id-14 | The "hash" argument did not have any resources |
+| "*1*":#error-id-1 | The "author" parameter was set but empty |
+| "*3*":#error-id-14 | The "hash" parameter did not have any resources |
 | "*4*":#error-id-16 | Resource manager was not found |
 
 See "*Error Codes*":#error-codes for more information.
@@ -650,7 +664,7 @@ api.php?action=__getResources__&author=*__Contex__*&hash=*__d8e8fca2dc0f896fd7cb
 
 h4. <a name="getUser" href="#getUser">getUser</a>
 
-Returns any relevant user information about the specified by the "*__value__*" argument.
+Returns any relevant user information about the specified by the "*__value__*" parameter.
 
 *NOTE:* Only usernames, user ID's and e-mails can be used for the "*__value__*" parameter. 
 The result varies on the user's permission level, using an API key bypasses the permission checks.
@@ -658,9 +672,9 @@ The result varies on the user's permission level, using an API key bypasses the 
 *<a name="getUser-error-codes" href="#getUser-error-codes">Error Codes</a>:*
 
 |_. Error ID |_. Cause of error |
-| "*1*":#error-id-1 | The "value" argument was set but empty |
-| "*3*":#error-id-3 | Neither of the "value" and "hash" arguments were set |
-| "*4*":#error-id-4 | The "value" argument is not a registered user |
+| "*1*":#error-id-1 | The "value" parameter was set but empty |
+| "*3*":#error-id-3 | Neither of the "value" and "hash" parameters were set |
+| "*4*":#error-id-4 | The "value" parameter is not a registered user |
 
 See "*Error Codes*":#error-codes for more information.
 
@@ -724,7 +738,7 @@ api.php?action=__getUser__&value=*__1__*&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba24
 
 h4. <a name="getUsers" href="#getUsers">getUsers</a>
 
-Returns any relevant user information about the specified by the "*__value__*" argument.
+Returns any relevant user information about the specified by the "*__value__*" parameter.
 
 *NOTE:* Only usernames can be used for the "*__value__*" parameter. 
 Asterisk (*) can be used as a wildcard.
@@ -732,9 +746,9 @@ Asterisk (*) can be used as a wildcard.
 *<a name="getUsers-error-codes" href="#getUsers-error-codes">Error Codes</a>:*
 
 |_. Error ID |_. Cause of error |
-| "*1*":#error-id-1 | The "value" argument was set but empty |
-| "*3*":#error-id-3 | Neither of the "value" and "hash" arguments were set |
-| "*4*":#error-id-4 | The "value" argument is not a registered user |
+| "*1*":#error-id-1 | The "value" parameter was set but empty |
+| "*3*":#error-id-3 | Neither of the "value" and "hash" parameters were set |
+| "*4*":#error-id-4 | The "value" parameter is not a registered user |
 
 See "*Error Codes*":#error-codes for more information.
 
@@ -742,10 +756,14 @@ See "*Error Codes*":#error-codes for more information.
 
 <a name="getUsers-parameters-order_by" href="#getUsers-parameters-order_by">order_by:</a>
 
+Allows to order the response by a specific field.
+
 |_. Parameter Value |_. Summary |
 | "*user_id*":#getUsers-parameters-order_by-user_id | <a name="getUsers-parameters-order_by-user_id" />The ID of the user. |
 | "*message_count*":#getUsers-parameters-order_by-message_count | <a name="getUsers-parameters-order_by-message_count" />Amount of posts/messagse. |
 | "*conversations_unread*":#getUsers-parameters-order_by-conversations_unread | <a name="getUsers-parameters-order_by-conversations_unread" />Amount of unread conversations. |
+| "*register_date*":#getUsers-parameters-order_by-register_date |  <a name="getUsers-parameters-order_by-register_date" />Registration date. |
+| "*last_activity*":#getUsers-parameters-order_by-last_activity |  <a name="getUsers-parameters-order_by-last_activity" />Last activity date. |
 | "*trophy_points*":#getUsers-parameters-order_by-trophy_points |  <a name="getUsers-parameters-order_by-trophy_points" />Amount of trophy points. |
 | "*alerts_unread*":#getUsers-parameters-order_by-alerts_unread | <a name="getUsers-parameters-order_by-alerts_unread" />Amount of unread alerts. |
 | "*like_count*":#getUsers-parameters-order_by-like_count | <a name="getUsers-parameters-order_by-like_count" />Amount of likes. |
@@ -786,15 +804,15 @@ api.php?action=__getUsers__&value=__C*__&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba24
 
 h4. <a name="getThread" href="#getThread">getThread</a>
 
-Returns any relevant thread information about the specified by the "*__value__*" argument.
+Returns any relevant thread information about the specified by the "*__value__*" parameter.
 
 *NOTE:* Only addon ID's can be used for the "*__value__*" parameter. Addon ID's can be found by using the '<a href="#getAddons">getAddons</a>' action.
 
 *<a name="getThread-error-codes" href="#getThread-error-codes">Error Codes</a>:*
 
 |_. Error ID |_. Cause of error |
-| "*1*":#error-id-1 | The "value" argument was set but empty |
-| "*3*":#error-id-3 | Neither of the "value" and "hash" arguments were set |
+| "*1*":#error-id-1 | The "value" parameter was set but empty |
+| "*3*":#error-id-3 | Neither of the "value" and "hash" parameters were set |
 | "*19*":#error-id-19 | The "value" thread could not be found |
 | "*20*":#error-id-20 | The "value" thread was found but the user has no permission to view the thread |
 
@@ -831,6 +849,113 @@ api.php?action=__getThread__&value=*__1337__*&hash=*__d8e8fca2dc0f896fd7cb4cb003
   "last_post_user_id": 2,
   "last_post_username": "ContextTest",
   "prefix_id": 0
+}</code></pre>
+
+***
+
+h4. <a name="getThreads" href="#getThreads">getThreads</a>
+
+Returns any relevant user information about the specified by the "*__value__*" parameter.
+
+*NOTE:* Permissions come into play if you use user hashes for the request, meaning that threads will skipped if the user does not have permissions to view the thread.
+Limit is by default 10, you can change this by using the <a href="#parameter-limit">limit</a> parameter.
+
+*<a name="getThreads-error-codes" href="#getThreads-error-codes">Error Codes</a>:*
+
+|_. Error ID |_. Cause of error |
+| "*1*":#error-id-1 | The "author" parameter was set but empty |
+| "*1*":#error-id-1 | The "node_id" parameter was set but empty |
+| "*4*":#error-id-4 | The "author" parameter is not a registered user |
+| "*4*":#error-id-4 | Could not find any nodes with the "node_id" parameter |
+| "*21*":#error-id-21 | The "node_id" parameter was not a number |
+
+See "*Error Codes*":#error-codes for more information.
+
+*<a name="getThreads-additional-parameters" href="#getThreads-additional-parameters">Additional Parameters</a>:*
+
+<a name="getThreads-parameters-order_by" href="#getThreads-parameters-order_by">order_by:</a>
+
+Allows to order the response by a specific field.
+
+|_. Parameter Value |_. Summary |
+| "*user_id*":#getThreads-parameters-order_by-user_id | <a name="getUsers-parameters-order_by-user_id" />The ID of the user. |
+| "*message_count*":#getUsers-parameters-order_by-message_count | <a name="getUsers-parameters-order_by-message_count" />Amount of posts/messagse. |
+| "*conversations_unread*":#getUsers-parameters-order_by-conversations_unread | <a name="getUsers-parameters-order_by-conversations_unread" />Amount of unread conversations. |
+| "*register_date*":#getUsers-parameters-order_by-register_date |  <a name="getUsers-parameters-order_by-register_date" />Registration date. |
+| "*last_activity*":#getUsers-parameters-order_by-last_activity |  <a name="getUsers-parameters-order_by-last_activity" />Last activity date. |
+| "*trophy_points*":#getUsers-parameters-order_by-trophy_points |  <a name="getUsers-parameters-order_by-trophy_points" />Amount of trophy points. |
+| "*alerts_unread*":#getUsers-parameters-order_by-alerts_unread | <a name="getUsers-parameters-order_by-alerts_unread" />Amount of unread alerts. |
+| "*like_count*":#getUsers-parameters-order_by-like_count | <a name="getUsers-parameters-order_by-like_count" />Amount of likes. |
+
+<a name="getThreads-parameters-author" href="#getThreads-parameters-author">author:</a>
+
+Grabs all the threads made by a specific user.
+Valid values are: usernames, user id's and user emails.
+
+<a name="getThreads-parameters-node_id" href="#getThreads-parameters-node_id">node_id:</a>
+
+Grabs all the threads by a specific node ID.
+Valid value is only a node ID.
+
+See "*Additional Parameters*":#additional-parameters for more information.
+
+*<a name="getThreads-requests" href="#getThreads-requests">Requests</a>:*
+<pre>api.php?action=__getThreads__&hash=*__USERNAME:HASH__*
+api.php?action=__getThreads__&hash=*__API_KEY__*
+</pre>
+
+*<a name="getThreads-examples" href="#getThreads-examples">Examples</a>:*
+<pre>api.php?action=__getThreads__&hash=*__Contex:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08__*
+api.php?action=__getThreads__&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba249__*
+</pre>
+
+*<a name="getThreads-response" href="#getThreads-response">Response</a>:*
+<pre><code>{
+  "count": 2,
+  "threads": {
+    "1": {
+      "thread_id": 1,
+      "node_id": 10,
+      "title": "Example Title 1",
+      "reply_count": 0,
+      "view_count": 916,
+      "user_id": 2,
+      "username": "Contex",
+      "post_date": 1309113432,
+      "sticky": 0,
+      "discussion_state": "visible",
+      "discussion_open": 1,
+      "discussion_type": "",
+      "first_post_id": 1,
+      "first_post_likes": 0,
+      "last_post_date": 1309113432,
+      "last_post_id": 1,
+      "last_post_user_id": 2,
+      "last_post_username": "ContexTest",
+      "prefix_id": 0
+    },
+    "2": {
+      "thread_id": 2,
+      "node_id": 10,
+      "title": "Example Title 2",
+      "reply_count": 0,
+      "view_count": 349,
+      "user_id": 2,
+      "username": "Contex",
+      "post_date": 1309113527,
+      "sticky": 0,
+      "discussion_state": "visible",
+      "discussion_open": 1,
+      "discussion_type": "",
+      "first_post_id": 2,
+      "first_post_likes": 0,
+      "last_post_date": 1309113527,
+      "last_post_id": 2,
+      "last_post_user_id": 2,
+      "last_post_username": "ContexTest",
+      "prefix_id": 0
+    }
+  }
 }</code></pre>
 
 ***
