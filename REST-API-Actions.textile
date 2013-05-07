@@ -44,11 +44,11 @@ h2. <a name="error-codes" href="#error-codes">Error Codes</a>
 | "*15*":#error-id-15 | <a name="error-id-15" />Could not find a resource with ID "{ERROR}" |
 | "*16*":#error-id-16 | <a name="error-id-16" />Could not find a required model to perform this request: "{ERROR}" |
 | "*17*":#error-id-17 | <a name="error-id-17" />The API key has not been changed, make sure you use another API key before using this API. |
-| "*17*":#error-id-18 | <a name="error-id-18" />"{ERROR} is a unknown permission name, the request was terminated. |
-| "*17*":#error-id-19 | <a name="error-id-19" />Could not find a thread with ID "{ERROR}". |
-| "*17*":#error-id-20 | <a name="error-id-20" />You do not have permissions to view {ERROR}. |
-| "*17*":#error-id-21 | <a name="error-id-21" />The "{ERROR}" argument has to be a number. |
-| "*17*":#error-id-22 | <a name="error-id-22" />The argument for "order_by", "{ERROR}", was not found in the list available order by list: "({ERROR2})". |
+| "*18*":#error-id-18 | <a name="error-id-18" />"{ERROR} is a unknown permission name, the request was terminated. |
+| "*19":#error-id-19 | <a name="error-id-19" />Could not find a thread with ID "{ERROR}". |
+| "*20*":#error-id-20 | <a name="error-id-20" />You do not have permissions to view {ERROR}. |
+| "*21*":#error-id-21 | <a name="error-id-21" />The "{ERROR}" argument has to be a number. |
+| "*22*":#error-id-22 | <a name="error-id-22" />The argument for "order_by", "{ERROR}", was not found in the list available order by list: "({ERROR2})". |
 
 h2. <a name="additional-parameters" href="#additional-parameters">Additional Parameters</a>
 
