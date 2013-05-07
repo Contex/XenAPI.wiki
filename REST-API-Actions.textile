@@ -158,7 +158,7 @@ h4. <a name="parameter-limit" href="#parameter-limit">limit</a>
 
 Adds a limit of how many results should be returned.
 
-*NOTE:* Default value for the limit is 0, meaning all the results.
+*NOTE:* Default value for the limit is by default 100, unless stated otherwise.
 
 *<a name="parameter-limit-error-codes" href="#parameter-limit-error-codes">Error Codes</a>:*
 
