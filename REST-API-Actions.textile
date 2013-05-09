@@ -997,16 +997,18 @@ api.php?action=__getStats__&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba249__*
 *<a name="getStats-response" href="#getStats-response">Response</a>:*
 <pre><code>{
   "threads": 1822,
-  "posts": 350323,
-  "members": 7938,
+  "posts": 350388,
+  "conversations": 4541,
+  "conversations_messages": 106495,
+  "members": 7939,
   "latest_member": {
-    "user_id": 7949,
+    "user_id": 7950,
     "username": "Example User"
   },
-  "registrations_today": 4,
+  "registrations_today": 5,
   "threads_today": 1,
-  "posts_today": 484,
-  "users_online": 34
+  "posts_today": 549,
+  "users_online": 57
 }</code></pre>
 
 ***
