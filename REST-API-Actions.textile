@@ -741,6 +741,110 @@ api.php?action=__getProfilePost__&value=*__1337__*&hash=*__d8e8fca2dc0f896fd7cb4
 
 ***
 
+h4. <a name="getProfilePosts" href="#getProfilePosts">getProfilePosts</a>
+
+Returns a list of profile posts.
+
+*NOTE:* Permissions come into play if you use user hashes for the request, meaning that posts will skipped if the user does not have permissions to view the profile post.
+Limit is by default 10, you can change this by using the <a href="#parameter-limit">limit</a> parameter.
+
+*<a name="getProfilePosts-error-codes" href="#getProfilePosts-error-codes">Error Codes</a>:*
+
+|_. Error ID |_. Cause of error |
+| "*1*":#error-id-1 | The "author" parameter was set but empty |
+| "*1*":#error-id-1 | The "profile" parameter was set but empty |
+| "*4*":#error-id-4 | The "author" parameter is not a registered user |
+| "*4*":#error-id-4 | The "profile" parameter is not a registered user |
+
+See "*Error Codes*":#error-codes for more information.
+
+*<a name="getProfilePosts-additional-parameters" href="#getProfilePosts-additional-parameters">Additional Parameters</a>:*
+
+<a name="getProfilePosts-parameters-order_by" href="#getProfilePosts-parameters-order_by">order_by:</a>
+
+Allows to order the response by a specific field.
+
+#$order_by_field = $this->checkOrderBy(array('profile_post_id', 'profile_user_id', 'user_id', 'username', 'post_date', 'attach_count', 'likes', 'comment_count', 'first_comment_date', 'last_comment_date'));
+
+|_. Parameter Value |_. Summary |
+| "*profile_post_id*":#getProfilePosts-parameters-order_by-profile_post_id | <a name="getProfilePosts-parameters-order_by-profile_post_id" />Profile post ID. |
+| "*profile_user_id*":#getProfilePosts-parameters-order_by-profile_user_id | <a name="getProfilePosts-parameters-order_by-profile_user_id" />Profile post user ID. |
+| "*user_id*":#getProfilePosts-parameters-order_by-user_id | <a name="getProfilePosts-parameters-order_by-user_id" />Profile user ID. |
+| "*username*":#getProfilePosts-parameters-order_by-username | <a name="getProfilePosts-parameters-order_by-username" />Profile post username. |
+| "*post_date*":#getProfilePosts-parameters-order_by-post_date | <a name="getProfilePosts-parameters-order_by-post_date" />Profile post date. |
+| "*attach_count*":#getProfilePosts-parameters-order_by-attach_count | <a name="getProfilePosts-parameters-order_by-attach_count" />Amount of attachements. |
+| "*likes*":#getProfilePosts-parameters-order_by-likes | <a name="getProfilePosts-parameters-order_by-likes" />Amount of likes. |
+| "*comment_count*":#getProfilePosts-parameters-order_by-comment_count | <a name="getProfilePosts-parameters-order_by-comment_count" />Amount of comments. |
+| "*first_comment_date*":#getProfilePosts-parameters-order_by-first_comment_date | <a name="getProfilePosts-parameters-order_by-first_comment_date" />First comment date. |
+| "*last_comment_date*":#getProfilePosts-parameters-order_by-last_comment_date | <a name="getProfilePosts-parameters-order_by-last_comment_date" />Last comment date. |
+
+<a name="getProfilePosts-parameters-author" href="#getProfilePosts-parameters-author">author:</a>
+
+Grabs all the profile posts made by a specific user.
+Valid values are: usernames, user id's and user emails.
+
+<a name="getProfilePosts-parameters-profile" href="#getProfilePosts-parameters-profile">profile:</a>
+
+Grabs all the profile posts in a user's profile.
+Valid values are: usernames, user id's and user emails.
+
+See "*Additional Parameters*":#additional-parameters for more information.
+
+*<a name="getProfilePosts-requests" href="#getProfilePosts-requests">Requests</a>:*
+<pre>api.php?action=__getProfilePosts__&hash=*__USERNAME:HASH__*
+api.php?action=__getProfilePosts__&hash=*__API_KEY__*
+</pre>
+
+*<a name="getProfilePosts-examples" href="#getProfilePosts-examples">Examples</a>:*
+<pre>api.php?action=__getProfilePosts__&hash=*__Contex:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08__*
+api.php?action=__getProfilePosts__&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba249__*
+</pre>
+
+*<a name="getProfilePosts-response" href="#getProfilePosts-response">Response</a>:*
+<pre><code>{
+  "count": 2,
+  "posts": {
+    "1": {
+      "post_id": 1,
+      "thread_id": 1,
+      "user_id": 1,
+      "username": "Contex",
+      "post_date": 1309113432,
+      "message": "Post message",
+      "ip_id": 336,
+      "message_state": "visible",
+      "attach_count": 0,
+      "position": 0,
+      "likes": 0,
+      "like_users": "a:0:{}",
+      "warning_id": 0,
+      "warning_message": "",
+      "node_id": 10,
+      "title": "Thead title"
+    },
+    "2": {
+      "post_id": 2,
+      "thread_id": 2,
+      "user_id": 1,
+      "username": "Contex",
+      "post_date": 1309113527,
+      "message": "Post message",
+      "ip_id": 337,
+      "message_state": "visible",
+      "attach_count": 0,
+      "position": 0,
+      "likes": 0,
+      "like_users": "a:0:{}",
+      "warning_id": 0,
+      "warning_message": "",
+      "node_id": 10,
+      "title": "Thead title"
+    }
+  }
+}</code></pre>
+
+***
+
 h4. <a name="getResource" href="#getResource">getResource</a>
 
 Returns any relevant resource information about the specified by the "*__value__*" parameter.
