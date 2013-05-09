@@ -16,12 +16,17 @@ h2. <a name="actions" href="#actions">Summary of actions</a>
 | "getAlerts":#getAlerts | 1.1 | "performance":#parameter-performance, "grab_as":#parameter-grab_as | Returns the alerts of the specified user |
 | "getAvatar":#getAvatar | 1.0 | "performance":#parameter-performance, "grab_as":#parameter-grab_as | Returns the avatar of the specified user |
 | "getGroup":#getGroup| 1.0 | "performance":#parameter-performance | Returns any relevant information about the specified group |
+| "getPost":#getPost | 1.3 | "performance":#parameter-performance, "grab_as":#parameter-grab_as | Returns any relevant information about the specified post |
+| "getPosts":#getPosts | 1.3 | "performance":#parameter-performance, "grab_as":#parameter-grab_as, "order_by":#parameter-order_by, "order":#parameter-order, "limit":#parameter-limit | Returns a list of posts |
+| "getProfilePost":#getProfilePost | 1.3 | "performance":#parameter-performance, "grab_as":#parameter-grab_as | Returns any relevant information about the specified profile post |
+| "getProfilePosts":#getProfilePosts | 1.3 | "performance":#parameter-performance, "grab_as":#parameter-grab_as, "order_by":#parameter-order_by, "order":#parameter-order, "limit":#parameter-limit | Returns a list of profile posts |
 | "getResource":#getResource | 1.2 | "performance":#parameter-performance | Returns any relevant information about the specified resource |
 | "getResources":#getResources | 1.2 | "performance":#parameter-performance | Returns a list of the resources |
+| "getStats":#getStats | 1.0 | "performance":#parameter-performance | Returns a list of relevant stats items |
+| "getThread":#getThread | 1.3 | "performance":#parameter-performance, "grab_as":#parameter-grab_as | Returns any relevant information about the specified thread |
+| "getThreads":#getThreads | 1.3 | "performance":#parameter-performance, "grab_as":#parameter-grab_as, "order_by":#parameter-order_by, "order":#parameter-order, "limit":#parameter-limit | Returns a list of threads |
 | "getUser":#getUser | 1.0 | "performance":#parameter-performance, "grab_as":#parameter-grab_as | Returns any relevant information about the specified user |
 | "getUsers":#getUsers | 1.0 | "performance":#parameter-performance, "order_by":#parameter-order_by, "order":#parameter-order, "limit":#parameter-limit | Searches through the usernames depending on the input |
-| "getThread":#getThread | 1.3 | "performance":#parameter-performance, "grab_as":#parameter-grab_as | Seturns any relevant information about the specified thread |
-| "getThreads":#getThreads | 1.3 | "performance":#parameter-performance, "grab_as":#parameter-grab_as, "order_by":#parameter-order_by, "order":#parameter-order, "limit":#parameter-limit | Returns a list of threads |
 
 h2. <a name="error-codes" href="#error-codes">Error Codes</a>
 
@@ -126,7 +131,7 @@ Orders the results with by the "order" parameter.
 *NOTE:* This parameter requires the <a href="#parameter-order_by">order_by</a> parameter to be used as well, it will be ignored otherwise.
         The value for the "order" parameter will default back to "descending" if an invalid value is requested.
 
-<a name="parameter-order-options" href="#getAddons-parameter-order">Options for the "*__order__*" parameter are:</a>
+<a name="parameter-order-options" href="#parameter-order-options">Options for the "*__order__*" parameter are:</a>
 * *d*/*desc*/*descending*: Orders the results in a descending order (10 -> 0).
 * *a*/*asc*/*ascending*:   Orders the results in a ascending order (0 -> 10).
 
@@ -528,6 +533,165 @@ api.php?action=__getGroup__&value=__Registered__&hash=*__d8e8fca2dc0f896fd7cb4cb
 
 ***
 
+h4. <a name="getPost" href="#getPost">getPost</a>
+
+Returns any relevant thread information about the specified by the "*__value__*" parameter.
+
+*NOTE:* Only post ID's can be used for the "*__value__*" parameter. Post ID's can be found by using the '<a href="#getPosts">getPosts</a>' action.
+
+*<a name="getPost-error-codes" href="#getPost-error-codes">Error Codes</a>:*
+
+|_. Error ID |_. Cause of error |
+| "*1*":#error-id-1 | The "value" parameter was set but empty |
+| "*3*":#error-id-3 | Neither of the "value" and "hash" parameters were set |
+| "*19*":#error-id-19 | The "value" post could not be found |
+| "*20*":#error-id-20 | The "value" post was found but the user has no permission to view the post |
+
+See "*Error Codes*":#error-codes for more information.
+
+*<a name="getPost-requests" href="#getPost-requests">Requests</a>:*
+<pre>api.php?action=__getPost__&value=*__POST_ID__*&hash=*__USERNAME:HASH__*
+api.php?action=__getPost__&value=*__POST_ID__*&hash=*__API_KEY__*
+</pre>
+
+*<a name="getPost-examples" href="#getPost-examples">Examples</a>:*
+<pre>api.php?action=__getPost__&value=*__1337__*&hash=*__Contex:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08__*
+api.php?action=__getPost__&value=*__1337__*&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba249__*
+</pre>
+
+*<a name="getPost-response" href="#getPost-response">Response</a>:*
+<pre><code>{
+  "post_id": 1337,
+  "thread_id": 1778,
+  "user_id": 1,
+  "username": "Contex",
+  "post_date": 1363518242,
+  "message": "Post contents",
+  "ip_id": 440223,
+  "message_state": "visible",
+  "attach_count": 0,
+  "position": 8,
+  "likes": 4,
+  "like_users": "a:4:{i:0;a:2:{s:7:\"user_id\";i:3853;s:8:\"username\";s:9:\"ContexTest\";}i:1;a:2:{s:7:\"user_id\";i:3803;s:8:\"username\";s:10:\"ExampleUser1\";}i:2;a:2:{s:7:\"user_id\";i:656;s:8:\"username\";s:12:\"ExampleUser2\";}i:3;a:2:{s:7:\"user_id\";i:5981;s:8:\"username\";s:6:\"ExampleUser3\";}}",
+  "warning_id": 0,
+  "warning_message": "",
+  "node_id": 49,
+  "title": "Thread Title",
+  "node_title": "Node Title"
+}</code></pre>
+
+***
+
+h4. <a name="getPosts" href="#getPosts">getPosts</a>
+
+Returns a list of posts.
+
+*NOTE:* Permissions come into play if you use user hashes for the request, meaning that posts will skipped if the user does not have permissions to view the thread.
+Limit is by default 10, you can change this by using the <a href="#parameter-limit">limit</a> parameter.
+Make note that this will also grab the first posts in a thread (position 0).
+
+*<a name="getPosts-error-codes" href="#getPosts-error-codes">Error Codes</a>:*
+
+|_. Error ID |_. Cause of error |
+| "*1*":#error-id-1 | The "author" parameter was set but empty |
+| "*1*":#error-id-1 | The "node_id" parameter was set but empty |
+| "*1*":#error-id-1 | The "thread_id" parameter was set but empty |
+| "*4*":#error-id-4 | The "author" parameter is not a registered user |
+| "*4*":#error-id-4 | Could not find any nodes with the "node_id" parameter |
+| "*4*":#error-id-4 | Could not find any threads with the "thread_id" parameter |
+| "*21*":#error-id-21 | The "node_id" parameter was not a number |
+| "*21*":#error-id-21 | The "thread_id" parameter was not a number |
+
+See "*Error Codes*":#error-codes for more information.
+
+*<a name="getPosts-additional-parameters" href="#getPosts-additional-parameters">Additional Parameters</a>:*
+
+<a name="getPosts-parameters-order_by" href="#getPosts-parameters-order_by">order_by:</a>
+
+Allows to order the response by a specific field.
+
+|_. Parameter Value |_. Summary |
+| "*post_id*":#getPosts-parameters-order_by-post_id | <a name="getUsers-parameters-order_by-post_id" />Post ID. |
+| "*thread_id*":#getPosts-parameters-order_by-thread_id | <a name="getUsers-parameters-order_by-thread_id" />Thread ID. |
+| "*user_id*":#getPosts-parameters-order_by-user_id | <a name="getUsers-parameters-order_by-user_id" />User ID. |
+| "*username*":#getPosts-parameters-order_by-username | <a name="getUsers-parameters-order_by-username" />Author username. |
+| "*attach_count*":#getPosts-parameters-order_by-attach_count | <a name="getUsers-parameters-order_by-attach_count" />Amount of attachments. |
+| "*likes*":#getPosts-parameters-order_by-likes | <a name="getUsers-parameters-order_by-likes" />Amount of likes. |
+| "*post_date*":#getPosts-parameters-order_by-post_date | <a name="getUsers-parameters-order_by-post_date" />Post date. |
+| "*node_id*":#getPosts-parameters-order_by-node_id | <a name="getUsers-parameters-order_by-node_id" />Node ID. |
+<a name="getPosts-parameters-author" href="#getPosts-parameters-author">author:</a>
+
+Grabs all the posts made by a specific user.
+Valid values are: usernames, user id's and user emails.
+
+<a name="getPosts-parameters-thread_id" href="#getPosts-parameters-thread_id">thread_id:</a>
+
+Grabs all the posts by a specific thread ID.
+Valid value is only a thread ID.
+
+
+<a name="getPosts-parameters-node_id" href="#getPosts-parameters-node_id">node_id:</a>
+
+Grabs all the posts by a specific node ID.
+Valid value is only a node ID.
+
+See "*Additional Parameters*":#additional-parameters for more information.
+
+*<a name="getPosts-requests" href="#getPosts-requests">Requests</a>:*
+<pre>api.php?action=__getPosts__&hash=*__USERNAME:HASH__*
+api.php?action=__getPosts__&hash=*__API_KEY__*
+</pre>
+
+*<a name="getPosts-examples" href="#getPosts-examples">Examples</a>:*
+<pre>api.php?action=__getPosts__&hash=*__Contex:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08__*
+api.php?action=__getPosts__&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba249__*
+</pre>
+
+*<a name="getPosts-response" href="#getPosts-response">Response</a>:*
+<pre><code>{
+  "count": 2,
+  "posts": {
+    "1": {
+      "post_id": 1,
+      "thread_id": 1,
+      "user_id": 1,
+      "username": "Contex",
+      "post_date": 1309113432,
+      "message": "Post message",
+      "ip_id": 336,
+      "message_state": "visible",
+      "attach_count": 0,
+      "position": 0,
+      "likes": 0,
+      "like_users": "a:0:{}",
+      "warning_id": 0,
+      "warning_message": "",
+      "node_id": 10,
+      "title": "Thead title"
+    },
+    "2": {
+      "post_id": 2,
+      "thread_id": 2,
+      "user_id": 1,
+      "username": "Contex",
+      "post_date": 1309113527,
+      "message": "Post message",
+      "ip_id": 337,
+      "message_state": "visible",
+      "attach_count": 0,
+      "position": 0,
+      "likes": 0,
+      "like_users": "a:0:{}",
+      "warning_id": 0,
+      "warning_message": "",
+      "node_id": 10,
+      "title": "Thead title"
+    }
+  }
+}</code></pre>
+
+***
+
 h4. <a name="getResource" href="#getResource">getResource</a>
 
 Returns any relevant resource information about the specified by the "*__value__*" parameter.
@@ -658,6 +822,193 @@ api.php?action=__getResources__&author=*__Contex__*&hash=*__d8e8fca2dc0f896fd7cb
       "last_update": 1364359662
     }
   ]
+}</code></pre>
+
+***
+
+h4. <a name="getStats" href="#getStats">getStats</a>
+
+Returns a list of general stats items.
+
+*NOTE:* If user hash is used, some data may be ignored unless the user can bypass user privacy.
+
+*<a name="getStats-requests" href="#getStats-requests">Requests</a>:*
+<pre>api.php?action=__getStats__&hash=*__USERNAME:HASH__*
+api.php?action=__getStats__&hash=*__API_KEY__*
+</pre>
+
+*<a name="getStats-examples" href="#getStats-examples">Examples</a>:*
+<pre>api.php?action=__getStats__&hash=*__Contex:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08__*
+api.php?action=__getStats__&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba249__*
+</pre>
+*<a name="getStats-response" href="#getStats-response">Response</a>:*
+<pre><code>{
+  "threads": 1822,
+  "posts": 350323,
+  "members": 7938,
+  "latest_member": {
+    "user_id": 7949,
+    "username": "Example User"
+  },
+  "registrations_today": 4,
+  "threads_today": 1,
+  "posts_today": 484,
+  "users_online": 34
+}</code></pre>
+
+***
+
+h4. <a name="getThread" href="#getThread">getThread</a>
+
+Returns any relevant thread information about the specified by the "*__value__*" parameter.
+
+*NOTE:* Only thread ID's can be used for the "*__value__*" parameter. Thread ID's can be found by using the '<a href="#getThreads">getThreads</a>' action.
+
+*<a name="getThread-error-codes" href="#getThread-error-codes">Error Codes</a>:*
+
+|_. Error ID |_. Cause of error |
+| "*1*":#error-id-1 | The "value" parameter was set but empty |
+| "*3*":#error-id-3 | Neither of the "value" and "hash" parameters were set |
+| "*19*":#error-id-19 | The "value" thread could not be found |
+| "*20*":#error-id-20 | The "value" thread was found but the user has no permission to view the thread |
+
+See "*Error Codes*":#error-codes for more information.
+
+*<a name="getThread-requests" href="#getThread-requests">Requests</a>:*
+<pre>api.php?action=__getThread__&value=*__THREAD_ID__*&hash=*__USERNAME:HASH__*
+api.php?action=__getThread__&value=*__THREAD_ID__*&hash=*__API_KEY__*
+</pre>
+
+*<a name="getThread-examples" href="#getThread-examples">Examples</a>:*
+<pre>api.php?action=__getThread__&value=*__1337__*&hash=*__Contex:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08__*
+api.php?action=__getThread__&value=*__1337__*&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba249__*
+</pre>
+
+*<a name="getThread-response" href="#getThread-response">Response</a>:*
+<pre><code>{
+  "thread_id": 1337,
+  "node_id": 49,
+  "title": "Example Title!",
+  "reply_count": 30,
+  "view_count": 5552,
+  "user_id": 1,
+  "username": "Contex",
+  "post_date": 1364753569,
+  "sticky": 1,
+  "discussion_state": "visible",
+  "discussion_open": 1,
+  "discussion_type": "",
+  "first_post_id": 311155,
+  "first_post_likes": 3,
+  "last_post_date": 1367780682,
+  "last_post_id": 347382,
+  "last_post_user_id": 2,
+  "last_post_username": "ContextTest",
+  "prefix_id": 0
+}</code></pre>
+
+***
+
+h4. <a name="getThreads" href="#getThreads">getThreads</a>
+
+Returns a list of threads.
+
+*NOTE:* Permissions come into play if you use user hashes for the request, meaning that threads will skipped if the user does not have permissions to view the thread.
+Limit is by default 10, you can change this by using the <a href="#parameter-limit">limit</a> parameter.
+
+*<a name="getThreads-error-codes" href="#getThreads-error-codes">Error Codes</a>:*
+
+|_. Error ID |_. Cause of error |
+| "*1*":#error-id-1 | The "author" parameter was set but empty |
+| "*1*":#error-id-1 | The "node_id" parameter was set but empty |
+| "*4*":#error-id-4 | The "author" parameter is not a registered user |
+| "*4*":#error-id-4 | Could not find any nodes with the "node_id" parameter |
+| "*21*":#error-id-21 | The "node_id" parameter was not a number |
+
+See "*Error Codes*":#error-codes for more information.
+
+*<a name="getThreads-additional-parameters" href="#getThreads-additional-parameters">Additional Parameters</a>:*
+
+<a name="getThreads-parameters-order_by" href="#getThreads-parameters-order_by">order_by:</a>
+
+Allows to order the response by a specific field.
+
+|_. Parameter Value |_. Summary |
+| "*title*":#getThreads-parameters-order_by-title | <a name="getUsers-parameters-order_by-title" />Thread title. |
+| "*post_date*":#getUsers-parameters-order_by-post_date | <a name="getUsers-parameters-order_by-post_date" />Post date. |
+| "*view_count*":#getUsers-parameters-order_by-view_count | <a name="getUsers-parameters-order_by-view_count" />Amount of views. |
+| "*reply_count*":#getUsers-parameters-order_by-reply_count |  <a name="getUsers-parameters-order_by-reply_count" />Amount of replies. |
+| "*first_post_likes*":#getUsers-parameters-order_by-first_post_likes |  <a name="getUsers-parameters-order_by-first_post_likes" />Amount of likes in the first post. |
+| "*last_post_date*":#getUsers-parameters-order_by-last_post_date |  <a name="getUsers-parameters-order_by-last_post_date" />Last post date. |
+<a name="getThreads-parameters-author" href="#getThreads-parameters-author">author:</a>
+
+Grabs all the threads made by a specific user.
+Valid values are: usernames, user id's and user emails.
+
+<a name="getThreads-parameters-node_id" href="#getThreads-parameters-node_id">node_id:</a>
+
+Grabs all the threads by a specific node ID.
+Valid value is only a node ID.
+
+See "*Additional Parameters*":#additional-parameters for more information.
+
+*<a name="getThreads-requests" href="#getThreads-requests">Requests</a>:*
+<pre>api.php?action=__getThreads__&hash=*__USERNAME:HASH__*
+api.php?action=__getThreads__&hash=*__API_KEY__*
+</pre>
+
+*<a name="getThreads-examples" href="#getThreads-examples">Examples</a>:*
+<pre>api.php?action=__getThreads__&hash=*__Contex:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08__*
+api.php?action=__getThreads__&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba249__*
+</pre>
+
+*<a name="getThreads-response" href="#getThreads-response">Response</a>:*
+<pre><code>{
+  "count": 2,
+  "threads": {
+    "1": {
+      "thread_id": 1,
+      "node_id": 10,
+      "title": "Example Title 1",
+      "reply_count": 0,
+      "view_count": 916,
+      "user_id": 2,
+      "username": "Contex",
+      "post_date": 1309113432,
+      "sticky": 0,
+      "discussion_state": "visible",
+      "discussion_open": 1,
+      "discussion_type": "",
+      "first_post_id": 1,
+      "first_post_likes": 0,
+      "last_post_date": 1309113432,
+      "last_post_id": 1,
+      "last_post_user_id": 2,
+      "last_post_username": "ContexTest",
+      "prefix_id": 0
+    },
+    "2": {
+      "thread_id": 2,
+      "node_id": 10,
+      "title": "Example Title 2",
+      "reply_count": 0,
+      "view_count": 349,
+      "user_id": 2,
+      "username": "Contex",
+      "post_date": 1309113527,
+      "sticky": 0,
+      "discussion_state": "visible",
+      "discussion_open": 1,
+      "discussion_type": "",
+      "first_post_id": 2,
+      "first_post_likes": 0,
+      "last_post_date": 1309113527,
+      "last_post_id": 2,
+      "last_post_user_id": 2,
+      "last_post_username": "ContexTest",
+      "prefix_id": 0
+    }
+  }
 }</code></pre>
 
 ***
@@ -799,160 +1150,5 @@ api.php?action=__getUsers__&value=__C*__&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba24
     "username": "ContexTest"
   }
 ]</code></pre>
-
-***
-
-h4. <a name="getThread" href="#getThread">getThread</a>
-
-Returns any relevant thread information about the specified by the "*__value__*" parameter.
-
-*NOTE:* Only addon ID's can be used for the "*__value__*" parameter. Addon ID's can be found by using the '<a href="#getAddons">getAddons</a>' action.
-
-*<a name="getThread-error-codes" href="#getThread-error-codes">Error Codes</a>:*
-
-|_. Error ID |_. Cause of error |
-| "*1*":#error-id-1 | The "value" parameter was set but empty |
-| "*3*":#error-id-3 | Neither of the "value" and "hash" parameters were set |
-| "*19*":#error-id-19 | The "value" thread could not be found |
-| "*20*":#error-id-20 | The "value" thread was found but the user has no permission to view the thread |
-
-See "*Error Codes*":#error-codes for more information.
-
-*<a name="getThread-requests" href="#getThread-requests">Requests</a>:*
-<pre>api.php?action=__getThread__&value=*__THREAD_ID__*&hash=*__USERNAME:HASH__*
-api.php?action=__getThread__&value=*__THREAD_ID__*&hash=*__API_KEY__*
-</pre>
-
-*<a name="getThread-examples" href="#getThread-examples">Examples</a>:*
-<pre>api.php?action=__getThread__&value=*__1337__*&hash=*__Contex:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08__*
-api.php?action=__getThread__&value=*__1337__*&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba249__*
-</pre>
-
-*<a name="getThread-response" href="#getThread-response">Response</a>:*
-<pre><code>{
-  "thread_id": 1337,
-  "node_id": 49,
-  "title": "Example Title!",
-  "reply_count": 30,
-  "view_count": 5552,
-  "user_id": 1,
-  "username": "Contex",
-  "post_date": 1364753569,
-  "sticky": 1,
-  "discussion_state": "visible",
-  "discussion_open": 1,
-  "discussion_type": "",
-  "first_post_id": 311155,
-  "first_post_likes": 3,
-  "last_post_date": 1367780682,
-  "last_post_id": 347382,
-  "last_post_user_id": 2,
-  "last_post_username": "ContextTest",
-  "prefix_id": 0
-}</code></pre>
-
-***
-
-h4. <a name="getThreads" href="#getThreads">getThreads</a>
-
-Returns any relevant user information about the specified by the "*__value__*" parameter.
-
-*NOTE:* Permissions come into play if you use user hashes for the request, meaning that threads will skipped if the user does not have permissions to view the thread.
-Limit is by default 10, you can change this by using the <a href="#parameter-limit">limit</a> parameter.
-
-*<a name="getThreads-error-codes" href="#getThreads-error-codes">Error Codes</a>:*
-
-|_. Error ID |_. Cause of error |
-| "*1*":#error-id-1 | The "author" parameter was set but empty |
-| "*1*":#error-id-1 | The "node_id" parameter was set but empty |
-| "*4*":#error-id-4 | The "author" parameter is not a registered user |
-| "*4*":#error-id-4 | Could not find any nodes with the "node_id" parameter |
-| "*21*":#error-id-21 | The "node_id" parameter was not a number |
-
-See "*Error Codes*":#error-codes for more information.
-
-*<a name="getThreads-additional-parameters" href="#getThreads-additional-parameters">Additional Parameters</a>:*
-
-<a name="getThreads-parameters-order_by" href="#getThreads-parameters-order_by">order_by:</a>
-
-Allows to order the response by a specific field.
-
-|_. Parameter Value |_. Summary |
-| "*title*":#getThreads-parameters-order_by-title | <a name="getUsers-parameters-order_by-title" />Thread title. |
-| "*post_date*":#getUsers-parameters-order_by-post_date | <a name="getUsers-parameters-order_by-post_date" />Post date. |
-| "*view_count*":#getUsers-parameters-order_by-view_count | <a name="getUsers-parameters-order_by-view_count" />Amount of views. |
-| "*reply_count*":#getUsers-parameters-order_by-reply_count |  <a name="getUsers-parameters-order_by-reply_count" />Amount of replies. |
-| "*first_post_likes*":#getUsers-parameters-order_by-first_post_likes |  <a name="getUsers-parameters-order_by-first_post_likes" />Amount of likes in the first post. |
-| "*last_post_date*":#getUsers-parameters-order_by-last_post_date |  <a name="getUsers-parameters-order_by-last_post_date" />Last post date. |
-<a name="getThreads-parameters-author" href="#getThreads-parameters-author">author:</a>
-
-Grabs all the threads made by a specific user.
-Valid values are: usernames, user id's and user emails.
-
-<a name="getThreads-parameters-node_id" href="#getThreads-parameters-node_id">node_id:</a>
-
-Grabs all the threads by a specific node ID.
-Valid value is only a node ID.
-
-See "*Additional Parameters*":#additional-parameters for more information.
-
-*<a name="getThreads-requests" href="#getThreads-requests">Requests</a>:*
-<pre>api.php?action=__getThreads__&hash=*__USERNAME:HASH__*
-api.php?action=__getThreads__&hash=*__API_KEY__*
-</pre>
-
-*<a name="getThreads-examples" href="#getThreads-examples">Examples</a>:*
-<pre>api.php?action=__getThreads__&hash=*__Contex:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08__*
-api.php?action=__getThreads__&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba249__*
-</pre>
-
-*<a name="getThreads-response" href="#getThreads-response">Response</a>:*
-<pre><code>{
-  "count": 2,
-  "threads": {
-    "1": {
-      "thread_id": 1,
-      "node_id": 10,
-      "title": "Example Title 1",
-      "reply_count": 0,
-      "view_count": 916,
-      "user_id": 2,
-      "username": "Contex",
-      "post_date": 1309113432,
-      "sticky": 0,
-      "discussion_state": "visible",
-      "discussion_open": 1,
-      "discussion_type": "",
-      "first_post_id": 1,
-      "first_post_likes": 0,
-      "last_post_date": 1309113432,
-      "last_post_id": 1,
-      "last_post_user_id": 2,
-      "last_post_username": "ContexTest",
-      "prefix_id": 0
-    },
-    "2": {
-      "thread_id": 2,
-      "node_id": 10,
-      "title": "Example Title 2",
-      "reply_count": 0,
-      "view_count": 349,
-      "user_id": 2,
-      "username": "Contex",
-      "post_date": 1309113527,
-      "sticky": 0,
-      "discussion_state": "visible",
-      "discussion_open": 1,
-      "discussion_type": "",
-      "first_post_id": 2,
-      "first_post_likes": 0,
-      "last_post_date": 1309113527,
-      "last_post_id": 2,
-      "last_post_user_id": 2,
-      "last_post_username": "ContexTest",
-      "prefix_id": 0
-    }
-  }
-}</code></pre>
 
 ***
