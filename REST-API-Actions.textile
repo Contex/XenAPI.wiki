@@ -119,7 +119,7 @@ api.php?action=__getUsers__&value=__Cont*__&hash=*__d8e8fca2dc0f896fd7cb4cb0031b
   },
   {
     "user_id": 3,
-    "username": "ContexTest",
+    "username": "ExampleUser",
     "message_count": 5
   }
 ]</code></pre>
@@ -149,7 +149,7 @@ api.php?action=__getUsers__&value=__Cont*__&hash=*__d8e8fca2dc0f896fd7cb4cb0031b
 <pre><code>[
   {
     "user_id": 3,
-    "username": "ContexTest",
+    "username": "ExampleUser",
     "message_count": 5
   },
   {
@@ -535,7 +535,7 @@ api.php?action=__getGroup__&value=__Registered__&hash=*__d8e8fca2dc0f896fd7cb4cb
 
 h4. <a name="getPost" href="#getPost">getPost</a>
 
-Returns any relevant thread information about the specified by the "*__value__*" parameter.
+Returns any relevant post information about the specified by the "*__value__*" parameter.
 
 *NOTE:* Only post ID's can be used for the "*__value__*" parameter. Post ID's can be found by using the '<a href="#getPosts">getPosts</a>' action.
 
@@ -572,7 +572,7 @@ api.php?action=__getPost__&value=*__1337__*&hash=*__d8e8fca2dc0f896fd7cb4cb0031b
   "attach_count": 0,
   "position": 8,
   "likes": 4,
-  "like_users": "a:4:{i:0;a:2:{s:7:\"user_id\";i:3853;s:8:\"username\";s:9:\"ContexTest\";}i:1;a:2:{s:7:\"user_id\";i:3803;s:8:\"username\";s:10:\"ExampleUser1\";}i:2;a:2:{s:7:\"user_id\";i:656;s:8:\"username\";s:12:\"ExampleUser2\";}i:3;a:2:{s:7:\"user_id\";i:5981;s:8:\"username\";s:6:\"ExampleUser3\";}}",
+  "like_users": "a:4:{i:0;a:2:{s:7:\"user_id\";i:3853;s:8:\"username\";s:9:\"ExampleUser1\";}i:1;a:2:{s:7:\"user_id\";i:3803;s:8:\"username\";s:10:\"ExampleUser2\";}i:2;a:2:{s:7:\"user_id\";i:656;s:8:\"username\";s:12:\"ExampleUser3\";}i:3;a:2:{s:7:\"user_id\";i:5981;s:8:\"username\";s:6:\"ExampleUser4\";}}",
   "warning_id": 0,
   "warning_message": "",
   "node_id": 49,
@@ -688,6 +688,55 @@ api.php?action=__getPosts__&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba249__*
       "title": "Thead title"
     }
   }
+}</code></pre>
+
+***
+
+h4. <a name="getProfilePost" href="#getProfilePost">getProfilePost</a>
+
+Returns any relevant thread information about the specified by the "*__value__*" parameter.
+
+*NOTE:* Only profile post ID's can be used for the "*__value__*" parameter. Profile post ID's can be found by using the '<a href="#getProfilePosts">getProfilePosts</a>' action.
+
+*<a name="getProfilePost-error-codes" href="#getProfilePost-error-codes">Error Codes</a>:*
+
+|_. Error ID |_. Cause of error |
+| "*1*":#error-id-1 | The "value" parameter was set but empty |
+| "*3*":#error-id-3 | Neither of the "value" and "hash" parameters were set |
+| "*19*":#error-id-19 | The "value" profile post could not be found |
+| "*20*":#error-id-20 | The "value" profile post was found but the user has no permission to view the profile post |
+
+See "*Error Codes*":#error-codes for more information.
+
+*<a name="getProfilePost-requests" href="#getProfilePost-requests">Requests</a>:*
+<pre>api.php?action=__getProfilePost__&value=*__POST_ID__*&hash=*__USERNAME:HASH__*
+api.php?action=__getProfilePost__&value=*__POST_ID__*&hash=*__API_KEY__*
+</pre>
+
+*<a name="getProfilePost-examples" href="#getProfilePost-examples">Examples</a>:*
+<pre>api.php?action=__getProfilePost__&value=*__1337__*&hash=*__Contex:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08__*
+api.php?action=__getProfilePost__&value=*__1337__*&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba249__*
+</pre>
+
+*<a name="getProfilePost-response" href="#getProfilePost-response">Response</a>:*
+<pre><code>{
+  "profile_post_id": 1337,
+  "profile_user_id": 1,
+  "user_id": 1,
+  "username": "Contex",
+  "post_date": 1362256898,
+  "message": "Profile post.",
+  "ip_id": 413978,
+  "message_state": "visible",
+  "attach_count": 0,
+  "likes": 3,
+  "like_users": "a:3:{i:0;a:2:{s:7:\"user_id\";i:1765;s:8:\"username\";s:9:\"ExampleUser1\";}i:1;a:2:{s:7:\"user_id\";i:3259;s:8:\"username\";s:14:\"ExampleUser2\";}i:2;a:2:{s:7:\"user_id\";i:656;s:8:\"username\";s:12:\"ExampleUser3\";}}",
+  "comment_count": 4,
+  "first_comment_date": 1362270457,
+  "last_comment_date": 1362426388,
+  "latest_comment_ids": "13539,13551,13573",
+  "warning_id": 0,
+  "warning_message": ""
 }</code></pre>
 
 ***
@@ -984,7 +1033,7 @@ api.php?action=__getThreads__&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba249__*
       "last_post_date": 1309113432,
       "last_post_id": 1,
       "last_post_user_id": 2,
-      "last_post_username": "ContexTest",
+      "last_post_username": "ExampleUser",
       "prefix_id": 0
     },
     "2": {
@@ -1005,7 +1054,7 @@ api.php?action=__getThreads__&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba249__*
       "last_post_date": 1309113527,
       "last_post_id": 2,
       "last_post_user_id": 2,
-      "last_post_username": "ContexTest",
+      "last_post_username": "ExampleUser",
       "prefix_id": 0
     }
   }
@@ -1147,7 +1196,7 @@ api.php?action=__getUsers__&value=__C*__&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba24
   },
   {
     "user_id": 2,
-    "username": "ContexTest"
+    "username": "ExampleUser"
   }
 ]</code></pre>
 
