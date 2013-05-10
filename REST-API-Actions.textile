@@ -1427,6 +1427,7 @@ This action also only works with an API key, any attempt on using this action wi
 | "*3*":#error-id-3 | The "dob_year" parameter was not set |
 | "*3*":#error-id-3 | The "ip_address" parameter was not set |
 | "*7*":#error-id-7 | The registration failed, see "*registration error codes*":#register-registration-error-codes for more information |
+| "*10*":#error-id-10 | API key was not used |
 
 See "*Error Codes*":#error-codes for more information.
 
