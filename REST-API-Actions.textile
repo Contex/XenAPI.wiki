@@ -28,6 +28,7 @@ h2. <a name="actions" href="#actions">Summary of actions</a>
 | "getThreads":#getThreads | 1.3 | "performance":#parameter-performance, "grab_as":#parameter-grab_as, "order_by":#parameter-order_by, "order":#parameter-order, "limit":#parameter-limit | Returns a list of threads |
 | "getUser":#getUser | 1.0 | "performance":#parameter-performance, "grab_as":#parameter-grab_as | Returns any relevant information about the specified user |
 | "getUsers":#getUsers | 1.0 | "performance":#parameter-performance, "order_by":#parameter-order_by, "order":#parameter-order, "limit":#parameter-limit | Searches through the usernames depending on the input |
+| "register":#register | 1.3 | "performance":#parameter-performance | Registers a user for the XenForo software |
 
 h2. <a name="error-codes" href="#error-codes">Error Codes</a>
 
@@ -1391,5 +1392,177 @@ api.php?action=__getUsers__&value=__C*__&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba24
     "username": "ExampleUser"
   }
 ]</code></pre>
+
+***
+
+h4. <a name="register" href="#register">register</a>
+
+Registers the user with the XenForo installation.
+
+*<a name="register-error-codes" href="#register-error-codes">Error Codes</a>:*
+
+|_. Error ID |_. Cause of error |
+| "*1*":#error-id-1 | The "username" parameter was set but empty |
+| "*1*":#error-id-1 | The "password" parameter was set but empty |
+| "*1*":#error-id-1 | The "email" parameter was set but empty |
+| "*1*":#error-id-1 | The "timezone" parameter was set but empty |
+| "*1*":#error-id-1 | The "gender" parameter was set but empty |
+| "*1*":#error-id-1 | The "dob_day" parameter was set but empty |
+| "*1*":#error-id-1 | The "dob_month" parameter was set but empty |
+| "*1*":#error-id-1 | The "dob_year" parameter was set but empty |
+| "*1*":#error-id-1 | The "ip_address" parameter was set but empty |
+| "*1*":#error-id-1 | The "group" parameter was set but empty |
+| "*1*":#error-id-1 | The "user_state" parameter was set but empty |
+| "*1*":#error-id-1 | The "language_id" parameter was set but empty |
+| "*3*":#error-id-3 | The "username" parameter was not set |
+| "*3*":#error-id-3 | The "password" parameter was not set |
+| "*3*":#error-id-3 | The "email" parameter was not set |
+| "*3*":#error-id-3 | The "timezone" parameter was not set |
+| "*3*":#error-id-3 | The "gender" parameter was not set |
+| "*3*":#error-id-3 | The "dob_day" parameter was not set |
+| "*3*":#error-id-3 | The "dob_month" parameter was not set |
+| "*3*":#error-id-3 | The "dob_year" parameter was not set |
+| "*3*":#error-id-3 | The "ip_address" parameter was not set |
+| "*7*":#error-id-7 | The registration failed, see "*registration error codes*":#register-registration-error-codes for more information |
+
+See "*Error Codes*":#error-codes for more information.
+
+*<a name="register-registration-error-codes" href="#register-registration-error-codes">Registration Error Codes</a>:*
+
+*NOTE:* To check for the specific registration error id, check for the "registration_error_id" of the response.
+Example:
+<pre>{
+  "error": 7,
+  "message": "Something went wrong when \"registering user\": \"User already exists\"",
+  "registration_error_id": 20,
+  "registration_error_field": "username",
+  "registration_error_key": "usernames_must_be_unique",
+  "registration_error_phrase": "Usernames must be unique. The specified username is already in use."
+}</pre>
+
+|_. Registration Error ID |_. Cause of error |
+| "*0*":#register-registration-error-id-0 | <a name="register-registration-error-id-0" />Unknown registration error |
+| "*1*":#register-registration-error-id-1 | <a name="register-registration-error-id-1" />Field was not recognised |
+| "*2*":#register-registration-error-id-2 | <a name="register-registration-error-id-2" />Group not found |
+| "*10*":#register-registration-error-id-10 | <a name="register-registration-error-id-10" />Missing required registration fields |
+| "*11*":#register-registration-error-id-11 | <a name="register-registration-error-id-11" />Password invalid |
+| "*12*":#register-registration-error-id-12 | <a name="register-registration-error-id-12" />Name length is too short |
+| "*13*":#register-registration-error-id-13 | <a name="register-registration-error-id-13" />Name length is too long |
+| "*14*":#register-registration-error-id-14 | <a name="register-registration-error-id-14" />Name contains disallowed words |
+| "*15*":#register-registration-error-id-15 | <a name="register-registration-error-id-15" />Name does not follow the required format |
+| "*16*":#register-registration-error-id-16 | <a name="register-registration-error-id-16" />Name contains censored words |
+| "*17*":#register-registration-error-id-17 | <a name="register-registration-error-id-17" />Name contains CTRL characters |
+| "*18*":#register-registration-error-id-18 | <a name="register-registration-error-id-18" />Name contains comma |
+| "*19*":#register-registration-error-id-19 | <a name="register-registration-error-id-19" />Name resembles an email |
+| "*20*":#register-registration-error-id-20 | <a name="register-registration-error-id-20" />User already exists |
+| "*21*":#register-registration-error-id-21 | <a name="register-registration-error-id-21" />Invalid email |
+| "*22*":#register-registration-error-id-22 | <a name="register-registration-error-id-22" />Email already used |
+| "*23*":#register-registration-error-id-23 | <a name="register-registration-error-id-23" />Email banned by administrator |
+| "*24*":#register-registration-error-id-24 | <a name="register-registration-error-id-24" />Invalid timezone |
+| "*25*":#register-registration-error-id-25 | <a name="register-registration-error-id-25" />Custom title contains censored words |
+| "*26*":#register-registration-error-id-26 | <a name="register-registration-error-id-26" />Custom title contains disallowed words |
+| "*27*":#register-registration-error-id-27 | <a name="register-registration-error-id-27" />Invalid date of birth |
+| "*28*":#register-registration-error-id-28 | <a name="register-registration-error-id-28" />Cannot delete your own account |
+| "*29*":#register-registration-error-id-29 | <a name="register-registration-error-id-29" />Field contained an invalid value |
+
+*<a name="register-additional-parameters" href="#register-additional-parameters">Additional Parameters</a>:*
+
+<a name="register-parameters-group" href="#register-parameters-group">group:</a>
+
+Allows to change the group of the user upon registration, make sure that the group ID exists as it will result in  "*registration error id #2*":#register-registration-error-id-2 if not.
+Please also note that values that are allowed for the "*__group__*" parameter are the same as the values for the "*getGroup*":#getGroup action.
+
+<a name="register-parameters-language_id" href="#register-parameters-language_id">language_id:</a>
+
+Allows to change the language of the user upon registration, make sure that the language ID exists as it will be ignored if not.
+
+<a name="register-parameters-user_state" href="#register-parameters-user_state">user_state:</a>
+
+Allows to change the state of the user upon registration, note that if the "*__user_state__*" is not set, the default will be used (depending on your options).
+The following options are:
+* *email_confirm*: Require an email confirmation for the account to become valid.
+* *moderated*: The account is moderated, and has limited access.
+* *valid*: The account is valid and does not require any confirmation to be used.
+
+See "*Additional Parameters*":#additional-parameters for more information.
+
+Grabs all the posts made by a specific user.
+Valid values are: usernames, user id's and user emails.
+
+*<a name="register-requests" href="#register-requests">Requests</a>:*
+<pre>api.php?action=register&hash=__API_KEY__&username=*__USERNAME__*&password=*__PASSWORD__*&email=*__EMAIL__*&timezone=*__TIME_ZONE__*&gender=*__GENDER__*&dob_day=*__DOB_DAY__*&dob_month=*__DOB_MONTH__*&dob_year=*__DOB_MONTH__*&ip_address=*__IP_ADDRESS__*
+api.php?action=register&hash=__API_KEY__&username=*__USERNAME__*&password=*__PASSWORD__*&email=*__EMAIL__*&timezone=*__TIME_ZONE__*&gender=*__GENDER__*&dob_day=*__DOB_DAY__*&dob_month=*__DOB_MONTH__*&dob_year=*__DOB_MONTH__*&ip_address=*__IP_ADDRESS__*&group=__GROUP__&language_id=__LANGUAGE_ID__&user_state=__USER_STATE__</pre>
+
+*<a name="register-examples" href="#register-examples">Examples</a>:*
+<pre>api.php?action=register&hash=__d8e8fca2dc0f896fd7cb4cb0031ba249__&username=*__Contex__*&password=*__My_Password__*&email=*__me@contex.me__*&timezone=*__Europe/Berlin__*&gender=*__male__*&dob_day=*__27__*&dob_month=*__12__*&dob_year=*__1980__*&ip_address=*__172.16.254.1__*
+api.php?action=register&hash=__d8e8fca2dc0f896fd7cb4cb0031ba249__&username=*__Contex__*&password=*__My_Password__*&email=*__me@contex.me__*&timezone=*__Europe/Berlin__*&gender=*__male__*&dob_day=*__27__*&dob_month=*__12__*&dob_year=*__1980__*&ip_address=*__172.16.254.1__*&group=__Registered__&language_id=__1__&user_state=__valid__</pre>
+
+*<a name="register-response" href="#register-response">Response</a>:*
+<pre><code>{
+  "visible": 1,
+  "user_group_id": 2,
+  "user_state": "valid",
+  "language_id": 1,
+  "username": "Contex",
+  "email": "me@contex.me",
+  "timezone": "Europe\/Berlin",
+  "gender": "male",
+  "style_id": 0,
+  "secondary_group_ids": "",
+  "display_style_group_id": 2,
+  "permission_combination_id": 2,
+  "message_count": 0,
+  "alerts_unread": 0,
+  "conversations_unread": 0,
+  "register_date": 1368197942,
+  "last_activity": 1368197942,
+  "trophy_points": 0,
+  "avatar_date": 0,
+  "avatar_width": 0,
+  "avatar_height": 0,
+  "gravatar": "",
+  "is_moderator": 0,
+  "is_admin": 0,
+  "is_banned": 0,
+  "like_count": 0,
+  "custom_title": "",
+  "warning_points": 0,
+  "user_id": 5,
+  "dob_day": 27,
+  "dob_month": 12,
+  "dob_year": 1980,
+  "csrf_token": "f5c36cd98569ae380b4c0383d8310954514ac64b",
+  "status": "",
+  "status_date": 0,
+  "status_profile_post_id": 0,
+  "signature": "",
+  "homepage": "",
+  "location": "",
+  "occupation": "",
+  "following": "",
+  "ignored": "",
+  "avatar_crop_x": 0,
+  "avatar_crop_y": 0,
+  "about": "",
+  "facebook_auth_id": 0,
+  "custom_fields": "",
+  "content_show_signature": 1,
+  "show_dob_date": 1,
+  "show_dob_year": 1,
+  "receive_admin_email": 1,
+  "email_on_conversation": 1,
+  "default_watch_state": "watch_email",
+  "is_discouraged": 0,
+  "alert_optout": "",
+  "enable_rte": 1,
+  "allow_view_profile": "everyone",
+  "allow_post_profile": "members",
+  "allow_receive_news_feed": "everyone",
+  "allow_send_personal_conversation": "members",
+  "allow_view_identities": "everyone",
+  "scheme_class": "XenForo_Authentication_Core",
+  "data": "a:3:{s:4:\"hash\";s:64:\"f1a9f22e79366a9d7b8fcf18178d7bc95c8057ec6f8904b48809f24c2f40efdb\";s:4:\"salt\";s:64:\"f30d7f122f8db2f2c9f92755a667149ed524ae50ab1c0e2f269c4588f8e5835a\";s:8:\"hashFunc\";s:6:\"sha256\";}",
+  "remember_key": "11d20c2e9ffbbd7466a872dacf18051a47d94dce"
+}</code></pre>
 
 ***
