@@ -1399,6 +1399,9 @@ h4. <a name="register" href="#register">register</a>
 
 Registers the user with the XenForo installation.
 
+*NOTE:* Make sure this request is sent over a secure connection as you don't want a MIM attack of the password (password is sent in plain text).
+This action also only works with an API key, any attempt on using this action without an API key will result in "*error id #10*":#error-id-10 being thrown.
+
 *<a name="register-error-codes" href="#register-error-codes">Error Codes</a>:*
 
 |_. Error ID |_. Cause of error |
@@ -1431,14 +1434,14 @@ See "*Error Codes*":#error-codes for more information.
 
 *NOTE:* To check for the specific registration error id, check for the "registration_error_id" of the response.
 Example:
-<pre>{
+<pre><code>{
   "error": 7,
   "message": "Something went wrong when \"registering user\": \"User already exists\"",
   "registration_error_id": 20,
   "registration_error_field": "username",
   "registration_error_key": "usernames_must_be_unique",
   "registration_error_phrase": "Usernames must be unique. The specified username is already in use."
-}</pre>
+}</code></pre>
 
 |_. Registration Error ID |_. Cause of error |
 | "*0*":#register-registration-error-id-0 | <a name="register-registration-error-id-0" />Unknown registration error |
@@ -1490,12 +1493,12 @@ Grabs all the posts made by a specific user.
 Valid values are: usernames, user id's and user emails.
 
 *<a name="register-requests" href="#register-requests">Requests</a>:*
-<pre>api.php?action=register&hash=__API_KEY__&username=*__USERNAME__*&password=*__PASSWORD__*&email=*__EMAIL__*&timezone=*__TIME_ZONE__*&gender=*__GENDER__*&dob_day=*__DOB_DAY__*&dob_month=*__DOB_MONTH__*&dob_year=*__DOB_MONTH__*&ip_address=*__IP_ADDRESS__*
-api.php?action=register&hash=__API_KEY__&username=*__USERNAME__*&password=*__PASSWORD__*&email=*__EMAIL__*&timezone=*__TIME_ZONE__*&gender=*__GENDER__*&dob_day=*__DOB_DAY__*&dob_month=*__DOB_MONTH__*&dob_year=*__DOB_MONTH__*&ip_address=*__IP_ADDRESS__*&group=__GROUP__&language_id=__LANGUAGE_ID__&user_state=__USER_STATE__</pre>
+<pre>api.php?action=register&hash=*__API_KEY__*&username=*__USERNAME__*&password=*__PASSWORD__*&email=*__EMAIL__*&timezone=*__TIME_ZONE__*&gender=*__GENDER__*&dob_day=*__DOB_DAY__*&dob_month=*__DOB_MONTH__*&dob_year=*__DOB_MONTH__*&ip_address=*__IP_ADDRESS__*
+api.php?action=register&hash=*__API_KEY__*&username=*__USERNAME__*&password=*__PASSWORD__*&email=*__EMAIL__*&timezone=*__TIME_ZONE__*&gender=*__GENDER__*&dob_day=*__DOB_DAY__*&dob_month=*__DOB_MONTH__*&dob_year=*__DOB_MONTH__*&ip_address=*__IP_ADDRESS__*&group*=__GROUP__*&language_id=*__LANGUAGE_ID__*&user_state=*__USER_STATE__*</pre>
 
 *<a name="register-examples" href="#register-examples">Examples</a>:*
-<pre>api.php?action=register&hash=__d8e8fca2dc0f896fd7cb4cb0031ba249__&username=*__Contex__*&password=*__My_Password__*&email=*__me@contex.me__*&timezone=*__Europe/Berlin__*&gender=*__male__*&dob_day=*__27__*&dob_month=*__12__*&dob_year=*__1980__*&ip_address=*__172.16.254.1__*
-api.php?action=register&hash=__d8e8fca2dc0f896fd7cb4cb0031ba249__&username=*__Contex__*&password=*__My_Password__*&email=*__me@contex.me__*&timezone=*__Europe/Berlin__*&gender=*__male__*&dob_day=*__27__*&dob_month=*__12__*&dob_year=*__1980__*&ip_address=*__172.16.254.1__*&group=__Registered__&language_id=__1__&user_state=__valid__</pre>
+<pre>api.php?action=register&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba249__*&username=*__Contex__*&password=*__My_Password__*&email=*__me@contex.me__*&timezone=*__Europe/Berlin__*&gender=*__male__*&dob_day=*__27__*&dob_month=*__12__*&dob_year=*__1980__*&ip_address=*__172.16.254.1__*
+api.php?action=register&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba249__*&username=*__Contex__*&password=*__My_Password__*&email=*__me@contex.me__*&timezone=*__Europe/Berlin__*&gender=*__male__*&dob_day=*__27__*&dob_month=*__12__*&dob_year=*__1980__*&ip_address=*__172.16.254.1__*&group=*__Registered__*&language_id=*__1__*&user_state=*__valid__*</pre>
 
 *<a name="register-response" href="#register-response">Response</a>:*
 <pre><code>{
