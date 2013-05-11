@@ -273,27 +273,9 @@ The return response will depend on the values changed of the user.
 *<a name="editUser-error-codes" href="#editUser-error-codes">Error Codes</a>:*
 
 |_. Error ID |_. Cause of error |
-| "*1*":#error-id-1 | The "username" parameter was set but empty |
-| "*1*":#error-id-1 | The "password" parameter was set but empty |
-| "*1*":#error-id-1 | The "email" parameter was set but empty |
-| "*1*":#error-id-1 | The "timezone" parameter was set but empty |
-| "*1*":#error-id-1 | The "gender" parameter was set but empty |
-| "*1*":#error-id-1 | The "dob_day" parameter was set but empty |
-| "*1*":#error-id-1 | The "dob_month" parameter was set but empty |
-| "*1*":#error-id-1 | The "dob_year" parameter was set but empty |
-| "*1*":#error-id-1 | The "ip_address" parameter was set but empty |
-| "*1*":#error-id-1 | The "group" parameter was set but empty |
-| "*1*":#error-id-1 | The "user_state" parameter was set but empty |
-| "*1*":#error-id-1 | The "language_id" parameter was set but empty |
-| "*3*":#error-id-3 | The "username" parameter was not set |
-| "*3*":#error-id-3 | The "password" parameter was not set |
-| "*3*":#error-id-3 | The "email" parameter was not set |
-| "*3*":#error-id-3 | The "timezone" parameter was not set |
-| "*3*":#error-id-3 | The "gender" parameter was not set |
-| "*3*":#error-id-3 | The "dob_day" parameter was not set |
-| "*3*":#error-id-3 | The "dob_month" parameter was not set |
-| "*3*":#error-id-3 | The "dob_year" parameter was not set |
-| "*3*":#error-id-3 | The "ip_address" parameter was not set |
+| "*1*":#error-id-1 | The "user" parameter was set but empty |
+| "*1*":#error-id-1 | The "x" parameter was set but empty |
+| "*3*":#error-id-3 | The "user" parameter was not set |
 | "*7*":#error-id-7 | The user edit failed, see "*user error codes*":#user-error-codes for more information |
 | "*10*":#error-id-10 | API key was not used |
 
