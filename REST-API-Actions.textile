@@ -41,8 +41,8 @@ h2. <a name="error-codes" href="#error-codes">Error Codes</a>
 | "*4*":#error-id-4 | <a name="error-id-4" />{ERROR} found with the argument: "{ERROR2}" |
 | "*5*":#error-id-5 | <a name="error-id-5" />Authentication error: "{ERROR}" |
 | "*6*":#error-id-6 | <a name="error-id-6" />"{ERROR}" is not a valid {ERROR2} |
-| "*7*":#error-id-7 | <a name="error-id-7" />PLACEHOLDER |
-| "*8*":#error-id-8 | <a name="error-id-8" />PLACEHOLDER |
+| "*7*":#error-id-7 | <a name="error-id-7" />Something went wrong when "{ERROR}": "{ERROR2}" |
+| "*8*":#error-id-8 | <a name="error-id-8" />The request had no values set, available fields are: "({ERROR})" |
 | "*9*":#error-id-9 | <a name="error-id-9" />You are not permitted to use the "{ERROR}" action on others (remove the value argument) |
 | "*10*":#error-id-10 | <a name="error-id-10" />You do not have permission to use the "{ERROR}" action |
 | "*11*":#error-id-11 | <a name="error-id-11" />"{ERROR}" is a supported action but there is no code for it yet |
@@ -65,7 +65,7 @@ Example:
 <pre><code>{
   "error": 7,
   "message": "Something went wrong when \"registering user\": \"User already exists\"",
-  "user_error_id": 20,
+  "user_error_id": 40,
   "user_error_field": "username",
   "user_error_key": "usernames_must_be_unique",
   "user_error_phrase": "Usernames must be unique. The specified username is already in use."
@@ -75,27 +75,36 @@ Example:
 | "*0*":#user-error-id-0 | <a name="user-error-id-0" />Unknown registration error |
 | "*1*":#user-error-id-1 | <a name="user-error-id-1" />Field was not recognised |
 | "*2*":#user-error-id-2 | <a name="user-error-id-2" />Group not found |
-| "*3*":#user-error-id-3 | <a name="user-error-id-3" />No values were changed |
-| "*10*":#user-error-id-10 | <a name="user-error-id-10" />Missing required registration fields |
-| "*11*":#user-error-id-11 | <a name="user-error-id-11" />Password invalid |
-| "*12*":#user-error-id-12 | <a name="user-error-id-12" />Name length is too short |
-| "*13*":#user-error-id-13 | <a name="user-error-id-13" />Name length is too long |
-| "*14*":#user-error-id-14 | <a name="user-error-id-14" />Name contains disallowed words |
-| "*15*":#user-error-id-15 | <a name="user-error-id-15" />Name does not follow the required format |
-| "*16*":#user-error-id-16 | <a name="user-error-id-16" />Name contains censored words |
-| "*17*":#user-error-id-17 | <a name="user-error-id-17" />Name contains CTRL characters |
-| "*18*":#user-error-id-18 | <a name="user-error-id-18" />Name contains comma |
-| "*19*":#user-error-id-19 | <a name="user-error-id-19" />Name resembles an email |
-| "*20*":#user-error-id-20 | <a name="user-error-id-20" />User already exists |
-| "*21*":#user-error-id-21 | <a name="user-error-id-21" />Invalid email |
-| "*22*":#user-error-id-22 | <a name="user-error-id-22" />Email already used |
-| "*23*":#user-error-id-23 | <a name="user-error-id-23" />Email banned by administrator |
-| "*24*":#user-error-id-24 | <a name="user-error-id-24" />Invalid timezone |
-| "*25*":#user-error-id-25 | <a name="user-error-id-25" />Custom title contains censored words |
-| "*26*":#user-error-id-26 | <a name="user-error-id-26" />Custom title contains disallowed words |
-| "*27*":#user-error-id-27 | <a name="user-error-id-27" />Invalid date of birth |
-| "*28*":#user-error-id-28 | <a name="user-error-id-28" />Cannot delete your own account |
-| "*29*":#user-error-id-29 | <a name="user-error-id-29" />Field contained an invalid value |
+| "*3*":#user-error-id-3 | <a name="user-error-id-3" />User data array was missing |
+| "*4*":#user-error-id-4 | <a name="user-error-id-4" />The specified user is not registered |
+| "*5*":#user-error-id-5 | <a name="user-error-id-5" />Invalid custom field array |
+| "*6*":#user-error-id-6 | <a name="user-error-id-6" />Editing super admins is disabled |
+| "*7*":#user-error-id-7 | <a name="user-error-id-7" />The add_groups parameter needs to be an array and have at least 1 item |
+| "*8*":#user-error-id-8 | <a name="user-error-id-8" />The user is already a member of the group(s) |
+| "*9*":#user-error-id-9 | <a name="user-error-id-9" />No values were changed |
+| "*10*":#user-error-id-10 | <a name="user-error-id-10" />Missing required a required parameter |
+| "*11*":#user-error-id-11 | <a name="user-error-id-11" />The remove_groups parameter needs to be an array and have at least 1 item |
+| "*12*":#user-error-id-12 | <a name="user-error-id-12" />The user is not a member of the group(s) |
+| "*30*":#user-error-id-30 | <a name="user-error-id-30" />Missing required registration fields |
+| "*31*":#user-error-id-31 | <a name="user-error-id-31" />Password invalid |
+| "*32*":#user-error-id-32 | <a name="user-error-id-32" />Name length is too short |
+| "*33*":#user-error-id-33 | <a name="user-error-id-33" />Name length is too long |
+| "*34*":#user-error-id-34 | <a name="user-error-id-34" />Name contains disallowed words |
+| "*35*":#user-error-id-35 | <a name="user-error-id-35" />Name does not follow the required format |
+| "*36*":#user-error-id-36 | <a name="user-error-id-36" />Name contains censored words |
+| "*37*":#user-error-id-37 | <a name="user-error-id-37" />Name contains CTRL characters |
+| "*38*":#user-error-id-38 | <a name="user-error-id-38" />Name contains comma |
+| "*39*":#user-error-id-39 | <a name="user-error-id-39" />Name resembles an email |
+| "*40*":#user-error-id-40 | <a name="user-error-id-40" />User already exists |
+| "*41*":#user-error-id-41 | <a name="user-error-id-41" />Invalid email |
+| "*42*":#user-error-id-42 | <a name="user-error-id-42" />Email already used |
+| "*43*":#user-error-id-43 | <a name="user-error-id-43" />Email banned by administrator |
+| "*44*":#user-error-id-44 | <a name="user-error-id-44" />Invalid timezone |
+| "*45*":#user-error-id-45 | <a name="user-error-id-45" />Custom title contains censored words |
+| "*46*":#user-error-id-46 | <a name="user-error-id-46" />Custom title contains disallowed words |
+| "*47*":#user-error-id-47 | <a name="user-error-id-47" />Invalid date of birth |
+| "*48*":#user-error-id-48 | <a name="user-error-id-48" />Cannot delete your own account |
+| "*49*":#user-error-id-49 | <a name="user-error-id-49" />Field contained an invalid value |
 
 h2. <a name="additional-parameters" href="#additional-parameters">Additional Parameters</a>
 
@@ -304,6 +313,9 @@ See "*User Error Codes*":#user-error-codes for more information regarding user e
 | "*dob_month*":#editUser-parameters-dob_month | <a name="editUser-parameters-dob_month" />The date of birth month. | 12 |
 | "*dob_year*":#editUser-parameters-dob_year | <a name="editUser-parameters-dob_year" />The date of birth year. | 1980 |
 | "*user_state*":#editUser-parameters-user_state | <a name="editUser-parameters-user_state" />The user state. | valid |
+| "*custom_fields*":#editUser-parameters-custom_fields | <a name="editUser-parameters-custom_fields" />The custom field(s) and value. | custom_field_1=custom_value_1,custom_field_2=custom_value_2 |
+| "*add_groups*":#editUser-parameters-add_groups | <a name="editUser-parameters-add_groups" />Add the user to secondary group(s). | 5,6,9 |
+| "*remove_groups*":#editUser-parameters-remove_groups | <a name="editUser-parameters-remove_groups" />Remove user from group(s). | 5,6 |
 
 See "*Additional Parameters*":#additional-parameters for more information.
 
@@ -1505,24 +1517,11 @@ This action also only works with an API key, any attempt on using this action wi
 | "*1*":#error-id-1 | The "username" parameter was set but empty |
 | "*1*":#error-id-1 | The "password" parameter was set but empty |
 | "*1*":#error-id-1 | The "email" parameter was set but empty |
-| "*1*":#error-id-1 | The "timezone" parameter was set but empty |
-| "*1*":#error-id-1 | The "gender" parameter was set but empty |
-| "*1*":#error-id-1 | The "dob_day" parameter was set but empty |
-| "*1*":#error-id-1 | The "dob_month" parameter was set but empty |
-| "*1*":#error-id-1 | The "dob_year" parameter was set but empty |
-| "*1*":#error-id-1 | The "ip_address" parameter was set but empty |
-| "*1*":#error-id-1 | The "group" parameter was set but empty |
-| "*1*":#error-id-1 | The "user_state" parameter was set but empty |
+| "*1*":#error-id-1 | The "x" parameter was set but empty |
 | "*1*":#error-id-1 | The "language_id" parameter was set but empty |
 | "*3*":#error-id-3 | The "username" parameter was not set |
 | "*3*":#error-id-3 | The "password" parameter was not set |
 | "*3*":#error-id-3 | The "email" parameter was not set |
-| "*3*":#error-id-3 | The "timezone" parameter was not set |
-| "*3*":#error-id-3 | The "gender" parameter was not set |
-| "*3*":#error-id-3 | The "dob_day" parameter was not set |
-| "*3*":#error-id-3 | The "dob_month" parameter was not set |
-| "*3*":#error-id-3 | The "dob_year" parameter was not set |
-| "*3*":#error-id-3 | The "ip_address" parameter was not set |
 | "*7*":#error-id-7 | The registration failed, see "*user error codes*":#user-error-codes for more information |
 | "*10*":#error-id-10 | API key was not used |
 
@@ -1532,14 +1531,25 @@ See "*User Error Codes*":#user-error-codes for more information regarding regist
 
 *<a name="register-additional-parameters" href="#register-additional-parameters">Additional Parameters</a>:*
 
-<a name="register-parameters-group" href="#register-parameters-group">group:</a>
+|_. Parameter Value |_. Description |_. Example |
+| "*group*":#register-parameters-group | <a name="register-parameters-group" />The group. | Registered |
+| "*gender*":#register-parameters-gender | <a name="register-parameters-gender" />The gender. | male |
+| "*custom_title*":#register-parameters-custom_title | <a name="register-parameters-custom_title" />The custom title. | The Owner |
+| "*style_id*":#register-parameters-style_id | <a name="register-parameters-style_id" />The style ID. | 1 |
+| "*timezone*":#register-parameters-timezone | <a name="register-parameters-timezone" />The timezone. | Europe\Berlin |
+| "*visible*":#register-parameters-visible | <a name="register-parameters-visible" />If user is visible or not. | 1 |
+| "*dob_day*":#register-parameters-dob_day | <a name="register-parameters-dob_day" />The date of birth day. | 27 |
+| "*dob_month*":#register-parameters-dob_month | <a name="register-parameters-dob_month" />The date of birth month. | 12 |
+| "*dob_year*":#register-parameters-dob_year | <a name="register-parameters-dob_year" />The date of birth year. | 1980 |
+| "*user_state*":#register-parameters-user_state | <a name="register-parameters-user_state" />The user state. | valid |
+| "*custom_fields*":#register-parameters-custom_fields | <a name="register-parameters-custom_fields" />The custom field(s) and value. | custom_field_1=custom_value_1,custom_field_2=custom_value_2 |
+| "*ip_address*":#register-parameters-ip_address | <a name="register-parameters-ip_address" />The IP of the user. | 127.0.0.1 |
+| "*add_groups*":#register-parameters-add_groups | <a name="register-parameters-add_groups" />Add the user to secondary group(s). | 5,6,9 |
 
-Allows to change the group of the user upon registration, make sure that the group ID exists as it will result in  "*user error id #2*":#user-error-id-2 if not.
+<a name="register-parameters-group-info" href="#register-parameters-group-info">group:</a>
+
+Allows to change the group of the user upon registration, make sure that the group exists as it will result in  "*user error id #2*":#user-error-id-2 if not.
 Please also note that values that are allowed for the "*__group__*" parameter are the same as the values for the "*getGroup*":#getGroup action.
-
-<a name="register-parameters-language_id" href="#register-parameters-language_id">language_id:</a>
-
-Allows to change the language of the user upon registration, make sure that the language ID exists as it will be ignored if not.
 
 <a name="register-parameters-user_state" href="#register-parameters-user_state">user_state:</a>
 
@@ -1549,14 +1559,27 @@ The following options are:
 * *moderated*: The account is moderated, and has limited access.
 * *valid*: The account is valid and does not require any confirmation to be used.
 
+<a name="register-parameters-custom_fields-info" href="#register-parameters-custom_fields-info">custom_fields:</a>
+
+The custom fields format has to follow this format: custom_fields=custom_field1=custom_value1,custom_field2=custom_value2.
+"*User error id #5*":#user-error-id-5 will be thrown if the format is wrong.
+
+<a name="register-parameters-group-add_groups" href="#register-parameters-add_groups-info">add_groups:</a>
+
+Allows to add additiona secondary groups user upon registration, make sure that the group exists as it will result in  "*user error id #2*":#user-error-id-2 if not.
+Please also note that values that are allowed for the "*__group__*" parameter are the same as the values for the "*getGroup*":#getGroup action.
+The groups has to be seperated by a comma, like so: 5,6,9
+
 See "*Additional Parameters*":#additional-parameters for more information.
 
 *<a name="register-requests" href="#register-requests">Requests</a>:*
-<pre>api.php?action=register&hash=*__API_KEY__*&username=*__USERNAME__*&password=*__PASSWORD__*&email=*__EMAIL__*&timezone=*__TIME_ZONE__*&gender=*__GENDER__*&dob_day=*__DOB_DAY__*&dob_month=*__DOB_MONTH__*&dob_year=*__DOB_MONTH__*&ip_address=*__IP_ADDRESS__*
+<pre>api.php?action=register&hash=*__API_KEY__*&username=*__USERNAME__*&password=*__PASSWORD__*&email=*__EMAIL__*
+api.php?action=register&hash=*__API_KEY__*&username=*__USERNAME__*&password=*__PASSWORD__*&email=*__EMAIL__*&timezone=*__TIME_ZONE__*&gender=*__GENDER__*&dob_day=*__DOB_DAY__*&dob_month=*__DOB_MONTH__*&dob_year=*__DOB_MONTH__*&ip_address=*__IP_ADDRESS__*
 api.php?action=register&hash=*__API_KEY__*&username=*__USERNAME__*&password=*__PASSWORD__*&email=*__EMAIL__*&timezone=*__TIME_ZONE__*&gender=*__GENDER__*&dob_day=*__DOB_DAY__*&dob_month=*__DOB_MONTH__*&dob_year=*__DOB_MONTH__*&ip_address=*__IP_ADDRESS__*&group*=__GROUP__*&language_id=*__LANGUAGE_ID__*&user_state=*__USER_STATE__*</pre>
 
 *<a name="register-examples" href="#register-examples">Examples</a>:*
-<pre>api.php?action=register&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba249__*&username=*__Contex__*&password=*__My_Password__*&email=*__me@contex.me__*&timezone=*__Europe/Berlin__*&gender=*__male__*&dob_day=*__27__*&dob_month=*__12__*&dob_year=*__1980__*&ip_address=*__172.16.254.1__*
+<pre>api.php?action=register&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba249__*&username=*__Contex__*&password=*__My_Password__*&email=*__me@contex.me__*
+api.php?action=register&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba249__*&username=*__Contex__*&password=*__My_Password__*&email=*__me@contex.me__*&timezone=*__Europe/Berlin__*&gender=*__male__*&dob_day=*__27__*&dob_month=*__12__*&dob_year=*__1980__*&ip_address=*__172.16.254.1__*
 api.php?action=register&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba249__*&username=*__Contex__*&password=*__My_Password__*&email=*__me@contex.me__*&timezone=*__Europe/Berlin__*&gender=*__male__*&dob_day=*__27__*&dob_month=*__12__*&dob_year=*__1980__*&ip_address=*__172.16.254.1__*&group=*__Registered__*&language_id=*__1__*&user_state=*__valid__*</pre>
 
 *<a name="register-response" href="#register-response">Response</a>:*
