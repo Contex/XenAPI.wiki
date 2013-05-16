@@ -948,7 +948,7 @@ api.php?action=__getNodes__&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba249__*
       "depth": 0,
       "style_id": 0,
       "effective_style_id": 0,
-      "link_url": "google.com",
+      "link_url": "xenapi.net",
       "redirect_count": 0
     }
   }
