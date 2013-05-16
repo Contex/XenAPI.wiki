@@ -18,6 +18,8 @@ h2. <a name="actions" href="#actions">Summary of actions</a>
 | "getAvatar":#getAvatar | 1.0 | "performance":#parameter-performance, "grab_as":#parameter-grab_as | Returns the avatar of the specified user |
 | "getConversations":#getConversations | 1.3 | "performance":#parameter-performance, "limit":#parameter-limit, "grab_as":#parameter-grab_as | Returns the conversations of the specified user |
 | "getGroup":#getGroup| 1.0 | "performance":#parameter-performance | Returns any relevant information about the specified group |
+| "getNode":#getNode | 1.3.1 | "performance":#parameter-performance | Returns any relevant information about the specified node |
+| "getNodes":#getNodes | 1.3.1 | "performance":#parameter-performance, "limit":#parameter-limit | Returns a list of the nodes |
 | "getPost":#getPost | 1.3 | "performance":#parameter-performance, "grab_as":#parameter-grab_as | Returns any relevant information about the specified post |
 | "getPosts":#getPosts | 1.3 | "performance":#parameter-performance, "grab_as":#parameter-grab_as, "order_by":#parameter-order_by, "order":#parameter-order, "limit":#parameter-limit | Returns a list of posts |
 | "getProfilePost":#getProfilePost | 1.3 | "performance":#parameter-performance, "grab_as":#parameter-grab_as | Returns any relevant information about the specified profile post |
@@ -730,6 +732,230 @@ api.php?action=__getGroup__&value=__Registered__&hash=*__d8e8fca2dc0f896fd7cb4cb
 
 ***
 
+h4. <a name="getNode" href="#getNode">getNode</a>
+
+Returns any relevant node information about the specified by the "*__value__*" parameter.
+
+*NOTE:* Only node ID's can be used for the "*__value__*" parameter. Node ID's can be found by using the '<a href="#getNodes">getNodes</a>' action.
+Note that the response also depends on what kind of type the node is.
+
+*<a name="getNode-error-codes" href="#getNode-error-codes">Error Codes</a>:*
+
+|_. Error ID |_. Cause of error |
+| "*1*":#error-id-1 | The "value" parameter was set but empty |
+| "*3*":#error-id-3 | Neither of the "value" and "hash" parameters were set |
+| "*19*":#error-id-19 | The "value" node could not be found |
+| "*20*":#error-id-20 | The "value" node was found but the user has no permission to view the node |
+
+See "*Error Codes*":#error-codes for more information.
+
+*<a name="getNode-requests" href="#getNode-requests">Requests</a>:*
+<pre>api.php?action=__getNode__&value=*__NODE_ID__*&hash=*__USERNAME:HASH__*
+api.php?action=__getNode__&value=*__NODE_ID__*&hash=*__API_KEY__*
+</pre>
+
+*<a name="getNode-examples" href="#getNode-examples">Examples</a>:*
+<pre>api.php?action=__getNode__&value=*__3__*&hash=*__Contex:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08__*
+api.php?action=__getNode__&value=*__3__*&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba249__*
+</pre>
+
+*<a name="getNode-responses" href="#getNode-responses">Responses</a>*
+
+*<a name="getNode-response-category" href="#getNode-response-category">Category Response</a>:*
+<pre><code>{
+  "node_id": 3,
+  "title": "Main Category",
+  "description": "",
+  "node_name": null,
+  "node_type_id": "Category",
+  "parent_node_id": 0,
+  "display_order": 1,
+  "display_in_list": 1,
+  "lft": 1,
+  "rgt": 4,
+  "depth": 0,
+  "style_id": 0,
+  "effective_style_id": 0
+}</code></pre>
+
+*<a name="getNode-response-link_forum" href="#getNode-response-link_forum">Link Forum Response</a>:*
+<pre><code>{
+  "node_id": 3,
+  "title": "Link test",
+  "description": "",
+  "node_name": null,
+  "node_type_id": "LinkForum",
+  "parent_node_id": 0,
+  "display_order": 1,
+  "display_in_list": 1,
+  "lft": 13,
+  "rgt": 14,
+  "depth": 0,
+  "style_id": 0,
+  "effective_style_id": 0,
+  "link_url": "xenapi.net",
+  "redirect_count": 0
+}</code></pre>
+
+*<a name="getNode-response-page" href="#getNode-response-page">Page Response</a>:*
+<pre><code>{
+  "node_id": 3,
+  "title": "Page Title",
+  "description": "",
+  "node_name": "Page Test",
+  "node_type_id": "Page",
+  "parent_node_id": 0,
+  "display_order": 1,
+  "display_in_list": 1,
+  "lft": 9,
+  "rgt": 10,
+  "depth": 0,
+  "style_id": 0,
+  "effective_style_id": 0,
+  "publish_date": 1368717205,
+  "modified_date": 1368717205,
+  "view_count": 0,
+  "log_visits": 0,
+  "list_siblings": 0,
+  "list_children": 0,
+  "callback_class": "",
+  "callback_method": ""
+}</code></pre>
+
+***
+
+h4. <a name="getNodes" href="#getNodes">getNodes</a>
+
+Returns a list of nodes.
+
+*NOTE:* Permissions come into play if you use user hashes for the request, meaning that nodes will skipped if the user does not have permissions to view the node.
+Limit is by default 10, you can change this by using the <a href="#parameter-limit">limit</a> parameter.
+
+*<a name="getNodes-error-codes" href="#getNodes-error-codes">Error Codes</a>:*
+
+|_. Error ID |_. Cause of error |
+| "*1*":#error-id-1 | The "node_type" parameter was set but empty |
+| "*23*":#error-id-23 | The "node_type" parameter was not found in the list of supported node types |
+
+See "*Error Codes*":#error-codes for more information.
+
+*<a name="getNodes-additional-parameters" href="#getNodes-additional-parameters">Additional Parameters</a>:*
+
+<a name="getNodes-parameters-node_type" href="#getNodes-parameters-node_type">node_type:</a>
+
+Allows to grab the nodes by type.
+
+|_. Parameter Value |_. Summary |
+| "*all*":#getNodes-parameters-node_type-all | <a name="getNodes-parameters-node_type-all" />All the nodes, this is the default option. |
+| "*category*":#getNodes-parameters-node_type-category | <a name="getNodes-parameters-node_type-category" />All the categories. |
+| "*linkforum*":#getNodes-parameters-node_type-linkforum | <a name="getNodes-parameters-node_type-linkforum" />All the link forums. |
+| "*forum*":#getNodes-parameters-node_type-forum | <a name="getNodes-parameters-node_type-forum" />All the forums. |
+| "*page*":#getNodes-parameters-node_type-page | <a name="getNodes-parameters-node_type-page" />All the pages. |
+
+See "*Additional Parameters*":#additional-parameters for more information.
+
+*<a name="getNodes-requests" href="#getNodes-requests">Requests</a>:*
+<pre>api.php?action=__getNodes__&hash=*__USERNAME:HASH__*
+api.php?action=__getNodes__&hash=*__API_KEY__*
+</pre>
+
+*<a name="getNodes-examples" href="#getNodes-examples">Examples</a>:*
+<pre>api.php?action=__getNodes__&hash=*__Contex:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08__*
+api.php?action=__getNodes__&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba249__*
+</pre>
+
+*<a name="getNodes-response" href="#getNodes-response">Response</a>:*
+<pre><code>{
+  "count": 4,
+  "nodes": {
+    "1": {
+      "node_id": 1,
+      "title": "Main Category",
+      "description": "",
+      "node_name": null,
+      "node_type_id": "Category",
+      "parent_node_id": 0,
+      "display_order": 1,
+      "display_in_list": 1,
+      "lft": 1,
+      "rgt": 4,
+      "depth": 0,
+      "style_id": 0,
+      "effective_style_id": 0
+    },
+    "2": {
+      "node_id": 2,
+      "title": "Main Forum",
+      "description": "",
+      "node_name": null,
+      "node_type_id": "Forum",
+      "parent_node_id": 1,
+      "display_order": 1,
+      "display_in_list": 1,
+      "lft": 2,
+      "rgt": 3,
+      "depth": 1,
+      "style_id": 0,
+      "effective_style_id": 0,
+      "discussion_count": 0,
+      "message_count": 0,
+      "last_post_id": 0,
+      "last_post_date": 0,
+      "last_post_user_id": 0,
+      "last_post_username": "",
+      "last_thread_title": "",
+      "moderate_messages": 0,
+      "allow_posting": 1,
+      "count_messages": 1,
+      "find_new": 1,
+      "prefix_cache": "",
+      "default_prefix_id": 0
+    },
+    "3": {
+      "node_id": 3,
+      "title": "Test",
+      "description": "",
+      "node_name": "Test",
+      "node_type_id": "Page",
+      "parent_node_id": 0,
+      "display_order": 1,
+      "display_in_list": 1,
+      "lft": 9,
+      "rgt": 10,
+      "depth": 0,
+      "style_id": 0,
+      "effective_style_id": 0,
+      "publish_date": 1368717205,
+      "modified_date": 1368717205,
+      "view_count": 0,
+      "log_visits": 0,
+      "list_siblings": 0,
+      "list_children": 0,
+      "callback_class": "",
+      "callback_method": ""
+    },
+    "4": {
+      "node_id": 4,
+      "title": "Link test",
+      "description": "",
+      "node_name": null,
+      "node_type_id": "LinkForum",
+      "parent_node_id": 0,
+      "display_order": 1,
+      "display_in_list": 1,
+      "lft": 13,
+      "rgt": 14,
+      "depth": 0,
+      "style_id": 0,
+      "effective_style_id": 0,
+      "link_url": "google.com",
+      "redirect_count": 0
+    }
+  }
+}</code></pre>
+
+***
+
 h4. <a name="getPost" href="#getPost">getPost</a>
 
 Returns any relevant post information about the specified by the "*__value__*" parameter.
@@ -808,14 +1034,14 @@ See "*Error Codes*":#error-codes for more information.
 Allows to order the response by a specific field.
 
 |_. Parameter Value |_. Summary |
-| "*post_id*":#getPosts-parameters-order_by-post_id | <a name="getUsers-parameters-order_by-post_id" />Post ID. |
-| "*thread_id*":#getPosts-parameters-order_by-thread_id | <a name="getUsers-parameters-order_by-thread_id" />Thread ID. |
-| "*user_id*":#getPosts-parameters-order_by-user_id | <a name="getUsers-parameters-order_by-user_id" />User ID. |
-| "*username*":#getPosts-parameters-order_by-username | <a name="getUsers-parameters-order_by-username" />Author username. |
-| "*attach_count*":#getPosts-parameters-order_by-attach_count | <a name="getUsers-parameters-order_by-attach_count" />Amount of attachments. |
-| "*likes*":#getPosts-parameters-order_by-likes | <a name="getUsers-parameters-order_by-likes" />Amount of likes. |
-| "*post_date*":#getPosts-parameters-order_by-post_date | <a name="getUsers-parameters-order_by-post_date" />Post date. |
-| "*node_id*":#getPosts-parameters-order_by-node_id | <a name="getUsers-parameters-order_by-node_id" />Node ID. |
+| "*post_id*":#getPosts-parameters-order_by-post_id | <a name="getPosts-parameters-order_by-post_id" />Post ID. |
+| "*thread_id*":#getPosts-parameters-order_by-thread_id | <a name="getPosts-parameters-order_by-thread_id" />Thread ID. |
+| "*user_id*":#getPosts-parameters-order_by-user_id | <a name="getPosts-parameters-order_by-user_id" />User ID. |
+| "*username*":#getPosts-parameters-order_by-username | <a name="getPosts-parameters-order_by-username" />Author username. |
+| "*attach_count*":#getPosts-parameters-order_by-attach_count | <a name="getPosts-parameters-order_by-attach_count" />Amount of attachments. |
+| "*likes*":#getPosts-parameters-order_by-likes | <a name="getPosts-parameters-order_by-likes" />Amount of likes. |
+| "*post_date*":#getPosts-parameters-order_by-post_date | <a name="getPosts-parameters-order_by-post_date" />Post date. |
+| "*node_id*":#getPosts-parameters-order_by-node_id | <a name="getPosts-parameters-order_by-node_id" />Node ID. |
 
 <a name="getPosts-parameters-author" href="#getPosts-parameters-author">author:</a>
 
