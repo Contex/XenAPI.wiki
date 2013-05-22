@@ -1512,11 +1512,11 @@ Allows to order the response by a specific field.
 
 |_. Parameter Value |_. Summary |
 | "*title*":#getThreads-parameters-order_by-title | <a name="getUsers-parameters-order_by-title" />Thread title. |
-| "*post_date*":#getUsers-parameters-order_by-post_date | <a name="getUsers-parameters-order_by-post_date" />Post date. |
-| "*view_count*":#getUsers-parameters-order_by-view_count | <a name="getUsers-parameters-order_by-view_count" />Amount of views. |
-| "*reply_count*":#getUsers-parameters-order_by-reply_count |  <a name="getUsers-parameters-order_by-reply_count" />Amount of replies. |
-| "*first_post_likes*":#getUsers-parameters-order_by-first_post_likes |  <a name="getUsers-parameters-order_by-first_post_likes" />Amount of likes in the first post. |
-| "*last_post_date*":#getUsers-parameters-order_by-last_post_date |  <a name="getUsers-parameters-order_by-last_post_date" />Last post date. |
+| "*post_date*":#getThreads-parameters-order_by-post_date | <a name="getThreads-parameters-order_by-post_date" />Post date. |
+| "*view_count*":#getThreads-parameters-order_by-view_count | <a name="getThreads-parameters-order_by-view_count" />Amount of views. |
+| "*reply_count*":#getThreads-parameters-order_by-reply_count |  <a name="getThreads-parameters-order_by-reply_count" />Amount of replies. |
+| "*first_post_likes*":#getThreads-parameters-order_by-first_post_likes |  <a name="getThreads-parameters-order_by-first_post_likes" />Amount of likes in the first post. |
+| "*last_post_date*":#getThreads-parameters-order_by-last_post_date |  <a name="getThreads-parameters-order_by-last_post_date" />Last post date. |
 <a name="getThreads-parameters-author" href="#getThreads-parameters-author">author:</a>
 
 Grabs all the threads made by a specific user.
