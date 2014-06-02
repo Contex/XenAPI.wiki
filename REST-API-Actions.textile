@@ -8,30 +8,40 @@ For these examples I'm using these the following values:
 
 h2. <a name="actions" href="#actions">Summary of actions</a>
 
-|_. Action Name |_. Version Added |_. "Parameters Supported":#additional-parameters |_. Summary |
-| "authenticate":#authenticate | 1.0 | "performance":#parameter-performance | Authenticates the user and returns the hash that the user has to use for future requests |
-| "editUser":#editUser | 1.3 | "performance":#parameter-performance | Edits a XenForo user |
-| "getAddon":#getAddon | 1.2 | "performance":#parameter-performance | Returns any relevant information about the specified addon |
-| "getAddons":#getAddons | 1.2 | "performance":#parameter-performance | Returns a list of the installed addons |
-| "getActions":#getActions | 1.0 | "performance":#parameter-performance | Returns a list of all the available actions and their permission levels |
-| "getAlerts":#getAlerts | 1.1 | "performance":#parameter-performance, "grab_as":#parameter-grab_as | Returns the alerts of the specified user |
-| "getAvatar":#getAvatar | 1.0 | "performance":#parameter-performance, "grab_as":#parameter-grab_as | Returns the avatar of the specified user |
-| "getConversations":#getConversations | 1.3 | "performance":#parameter-performance, "limit":#parameter-limit, "grab_as":#parameter-grab_as | Returns the conversations of the specified user |
-| "getGroup":#getGroup| 1.0 | "performance":#parameter-performance | Returns any relevant information about the specified group |
-| "getNode":#getNode | 1.3.1 | "performance":#parameter-performance | Returns any relevant information about the specified node |
-| "getNodes":#getNodes | 1.3.1 | "performance":#parameter-performance, "limit":#parameter-limit | Returns a list of the nodes |
-| "getPost":#getPost | 1.3 | "performance":#parameter-performance, "grab_as":#parameter-grab_as | Returns any relevant information about the specified post |
-| "getPosts":#getPosts | 1.3 | "performance":#parameter-performance, "grab_as":#parameter-grab_as, "order_by":#parameter-order_by, "order":#parameter-order, "limit":#parameter-limit | Returns a list of posts |
-| "getProfilePost":#getProfilePost | 1.3 | "performance":#parameter-performance, "grab_as":#parameter-grab_as | Returns any relevant information about the specified profile post |
-| "getProfilePosts":#getProfilePosts | 1.3 | "performance":#parameter-performance, "grab_as":#parameter-grab_as, "order_by":#parameter-order_by, "order":#parameter-order, "limit":#parameter-limit | Returns a list of profile posts |
-| "getResource":#getResource | 1.2 | "performance":#parameter-performance | Returns any relevant information about the specified resource |
-| "getResources":#getResources | 1.2 | "performance":#parameter-performance | Returns a list of the resources |
-| "getStats":#getStats | 1.3 | "performance":#parameter-performance | Returns a list of relevant stats items |
-| "getThread":#getThread | 1.3 | "performance":#parameter-performance, "grab_as":#parameter-grab_as | Returns any relevant information about the specified thread |
-| "getThreads":#getThreads | 1.3 | "performance":#parameter-performance, "grab_as":#parameter-grab_as, "order_by":#parameter-order_by, "order":#parameter-order, "limit":#parameter-limit | Returns a list of threads |
-| "getUser":#getUser | 1.0 | "performance":#parameter-performance, "grab_as":#parameter-grab_as | Returns any relevant information about the specified user |
-| "getUsers":#getUsers | 1.0 | "performance":#parameter-performance, "order_by":#parameter-order_by, "order":#parameter-order, "limit":#parameter-limit | Searches through the usernames depending on the input |
-| "register":#register | 1.3 | "performance":#parameter-performance | Registers a user for the XenForo software |
+|_. Action Name |_. Version Added |_. "Parameters Supported":#additional-parameters |_. Summary |_. Notes |
+| "authenticate":#authenticate | 1.0 | "performance":#parameter-performance | Authenticates the user and returns the hash that the user has to use for future requests | |
+| "createAlert":#createAlert | 1.4 | "performance":#parameter-performance | Creates an alert for the specified user | Missing documentation |
+| "createConversation":#createConversation | 1.4 | "performance":#parameter-performance, "grab_as":#parameter-grab_as | Creates a conversation as the specified user | Missing documentation |
+| "createConversationReply":#createConversationReply | 1.4 | "performance":#parameter-performance, "grab_as":#parameter-grab_as | Creates a conversation reply as the specified user | Missing documentation |
+| "createPost":#createPost | 1.4 | "performance":#parameter-performance, "grab_as":#parameter-grab_as | Creates a new post as the specified user | Missing documentation |
+| "createProfilePost":#createProfilePost | 1.4 | "performance":#parameter-performance, "grab_as":#parameter-grab_as | Creates a new profile post as the specified user | Missing documentation |
+| "createProfilePostComment":#createProfilePostComment | 1.4 | "performance":#parameter-performance, "grab_as":#parameter-grab_as | Creates a new profile post comment as the specified user | Missing documentation |
+| "createThread":#createThread | 1.4 | "performance":#parameter-performance, "grab_as":#parameter-grab_as | Creates a new thread as the specified user | Missing documentation |
+| "editUser":#editUser | 1.3 | "performance":#parameter-performance | Edits a XenForo user | |
+| "deletePost":#deletePost | 1.4 | "performance":#parameter-performance | Deletes a post as the specified user | Missing documentation |
+| "getAddon":#getAddon | 1.2 | "performance":#parameter-performance | Returns any relevant information about the specified addon | |
+| "getAddons":#getAddons | 1.2 | "performance":#parameter-performance | Returns a list of the installed addons | |
+| "getActions":#getActions | 1.0 | "performance":#parameter-performance | Returns a list of all the available actions and their permission levels | |
+| "getAlerts":#getAlerts | 1.1 | "performance":#parameter-performance, "grab_as":#parameter-grab_as | Returns the alerts of the specified user | |
+| "getAvatar":#getAvatar | 1.0 | "performance":#parameter-performance, "grab_as":#parameter-grab_as | Returns the avatar of the specified user | |
+| "getConversation":#getConversation | 1.4 | "performance":#parameter-performance | Returns the specified conversation | Missing documentation | |
+| "getConversations":#getConversations | 1.3 | "performance":#parameter-performance, "limit":#parameter-limit, "grab_as":#parameter-grab_as | Returns the conversations of the specified user | |
+| "getGroup":#getGroup| 1.0 | "performance":#parameter-performance | Returns any relevant information about the specified group | |
+| "getNode":#getNode | 1.3.1 | "performance":#parameter-performance | Returns any relevant information about the specified node | |
+| "getNodes":#getNodes | 1.3.1 | "performance":#parameter-performance, "limit":#parameter-limit | Returns a list of the nodes | |
+| "getPost":#getPost | 1.3 | "performance":#parameter-performance, "grab_as":#parameter-grab_as | Returns any relevant information about the specified post | |
+| "getPosts":#getPosts | 1.3 | "performance":#parameter-performance, "grab_as":#parameter-grab_as, "order_by":#parameter-order_by, "order":#parameter-order, "limit":#parameter-limit | Returns a list of posts | |
+| "getProfilePost":#getProfilePost | 1.3 | "performance":#parameter-performance, "grab_as":#parameter-grab_as | Returns any relevant information about the specified profile post | |
+| "getProfilePosts":#getProfilePosts | 1.3 | "performance":#parameter-performance, "grab_as":#parameter-grab_as, "order_by":#parameter-order_by, "order":#parameter-order, "limit":#parameter-limit | Returns a list of profile posts | |
+| "getResource":#getResource | 1.2 | "performance":#parameter-performance | Returns any relevant information about the specified resource | |
+| "getResources":#getResources | 1.2 | "performance":#parameter-performance | Returns a list of the resources | |
+| "getResourcesCategories":#getResourcesCategories | 1.4 | "performance":#parameter-performance | Returns a list of resource categories | Missing documentation |
+| "getStats":#getStats | 1.3 | "performance":#parameter-performance | Returns a list of relevant stats items | |
+| "getThread":#getThread | 1.3 | "performance":#parameter-performance, "grab_as":#parameter-grab_as | Returns any relevant information about the specified thread | |
+| "getThreads":#getThreads | 1.3 | "performance":#parameter-performance, "grab_as":#parameter-grab_as, "order_by":#parameter-order_by, "order":#parameter-order, "limit":#parameter-limit | Returns a list of threads | |
+| "getUser":#getUser | 1.0 | "performance":#parameter-performance, "grab_as":#parameter-grab_as | Returns any relevant information about the specified user | |
+| "getUsers":#getUsers | 1.0 | "performance":#parameter-performance, "order_by":#parameter-order_by, "order":#parameter-order, "limit":#parameter-limit | Searches through the usernames depending on the input | |
+| "register":#register | 1.3 | "performance":#parameter-performance | Registers a user for the XenForo software | |
 
 h2. <a name="error-codes" href="#error-codes">Error Codes</a>
 
@@ -59,6 +69,7 @@ h2. <a name="error-codes" href="#error-codes">Error Codes</a>
 | "*20*":#error-id-20 | <a name="error-id-20" />You do not have permissions to view {ERROR}. |
 | "*21*":#error-id-21 | <a name="error-id-21" />The "{ERROR}" argument has to be a number. |
 | "*22*":#error-id-22 | <a name="error-id-22" />The argument for "order_by", "{ERROR}", was not found in the list available order by list: "({ERROR2})". |
+| "*22*":#error-id-23 | <a name="error-id-23" />The argument for "node_type", "{ERROR}", was not found in the list available node type list: "({ERROR2})". |
 
 h2. <a name="user-error-codes" href="#user-error-codes">User Error Codes</a>
 
@@ -318,6 +329,7 @@ See "*User Error Codes*":#user-error-codes for more information regarding user e
 | "*custom_fields*":#editUser-parameters-custom_fields | <a name="editUser-parameters-custom_fields" />The custom field(s) and value. | custom_field_1=custom_value_1,custom_field_2=custom_value_2 |
 | "*add_groups*":#editUser-parameters-add_groups | <a name="editUser-parameters-add_groups" />Add the user to secondary group(s). | 5,6,9 |
 | "*remove_groups*":#editUser-parameters-remove_groups | <a name="editUser-parameters-remove_groups" />Remove user from group(s). | 5,6 |
+| "*trophy_points*":#editUser-parameters-trophy_points | <a name="editUser-parameters-trophy_points" />Amount of trophy points. | 5 |
 
 See "*Additional Parameters*":#additional-parameters for more information.
 
@@ -436,17 +448,39 @@ Returns a list of all the available actions and their permission levels.
 *<a name="getActions-request" href="#getActions-request">Request</a>:* api.php?action=__getActions__
 *<a name="getActions-response" href="#getActions-response">Response</a>:*
 <pre><code>{
+  "authenticate": "public",
+  "createalert": "api_key",
+  "createconversation": "authenticated",
+  "createconversationreply": "authenticated",
+  "createpost": "authenticated",
+  "createprofilepost": "authenticated",
+  "createprofilepostcomment": "authenticated",
+  "createthread": "authenticated",
+  "deletepost": "authenticated",
+  "edituser": "api_key",
   "getactions": "public",
+  "getaddon": "administrator",
+  "getaddons": "administrator",
   "getalerts": "private",
-  "getuser": "authenticated",
   "getavatar": "public",
-  "getusers": "public",
+  "getconversation": "private",
+  "getconversations": "private",
   "getgroup": "public",
-  "authenticate": "public"
-  "getaddons": "administrator"
-  "getaddon": "administrator"
-  "getresources": "administrator"
-  "getresource": "administrator"
+  "getnode": "public",
+  "getnodes": "public",
+  "getpost": "public",
+  "getposts": "public",
+  "getprofilepost": "authenticated",
+  "getprofileposts": "authenticated",
+  "getresource": "administrator",
+  "getresources": "administrator",
+  "getresourcecategories": "administrator",
+  "getstats": "public",
+  "getthread": "public",
+  "getthreads": "public",
+  "getuser": "authenticated",
+  "getusers": "public",
+  "register": "api_key"
 }</code></pre>
 
 ***
@@ -1000,7 +1034,8 @@ api.php?action=__getPost__&value=*__1337__*&hash=*__d8e8fca2dc0f896fd7cb4cb0031b
   "warning_message": "",
   "node_id": 49,
   "title": "Thread Title",
-  "node_title": "Node Title"
+  "node_title": "Node Title",
+  "absolute_url":"http:\/\/xenapi.net\/index.php?posts\/1337\/"
 }</code></pre>
 
 ***
@@ -1091,7 +1126,8 @@ api.php?action=__getPosts__&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba249__*
       "warning_id": 0,
       "warning_message": "",
       "node_id": 10,
-      "title": "Thead title"
+      "title": "Thead title",
+      "absolute_url":"http:\/\/xenapi.net\/index.php?posts\/1\/"
     },
     "2": {
       "post_id": 2,
@@ -1109,7 +1145,8 @@ api.php?action=__getPosts__&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba249__*
       "warning_id": 0,
       "warning_message": "",
       "node_id": 10,
-      "title": "Thead title"
+      "title": "Thead title",
+      "absolute_url":"http:\/\/xenapi.net\/index.php?posts\/2\/"
     }
   }
 }</code></pre>
@@ -1282,6 +1319,11 @@ Returns any relevant resource information about the specified by the "*__value__
 
 See "*Error Codes*":#error-codes for more information.
 
+*<a name="getResource-additional-parameters" href="#getResource-additional-parameters">Additional Parameters</a>:*
+
+|_. Parameter Value |_. Description |_. Example |
+| "*grab_description*":#getResource-parameters-grab_description | <a name="getResource-parameters-grab_description" />Grab resources with the description of the resource. | NONE |
+
 *<a name="getResource-requests" href="#getResource-requests">Requests</a>:*
 <pre>api.php?action=__getResource__&value=*__RESOURCE_ID__*&hash=*__USERNAME:HASH__*
 api.php?action=__getResource__&value=*__RESOURCE_ID__*&hash=*__API_KEY__*
@@ -1302,6 +1344,8 @@ api.php?action=__getResource__&value=*__2__*&hash=*__d8e8fca2dc0f896fd7cb4cb0031
   "creation_date": 1364352654,
   "category_id": 3,
   "version_id": 2,
+  "version_string": "1.2.3",
+  "file_hash": "6e2702efb9d7b34a48024939f015b5f6",
   "description_id": 2,
   "thread_id": 4601,
   "external_url": "",
@@ -1332,11 +1376,19 @@ Returns all the resources in the resource manager, if author is not specified, d
 
 See "*Error Codes*":#error-codes for more information.
 
+*<a name="getResources-additional-parameters" href="#getResources-additional-parameters">Additional Parameters</a>:*
+
+|_. Parameter Value |_. Description |_. Example |
+| "*grab_description*":#getResource-parameters-grab_description | <a name="getResources-parameters-grab_description" />Grab resources with the description of the resource. | NONE |
+| "*category_id*":#getResources-parameters-category_id | <a name="getResources-parameters-category_id" />Grab resources from a specific category ID. | 1 |
+
 *<a name="getResources-requests" href="#getResources-requests">Requests</a>:*
 <pre>api.php?action=__getResources__&hash=*__USERNAME:HASH__*
 api.php?action=__getResources__&hash=*__API_KEY__*
 api.php?action=__getResources__&author=*__AUTHOR__*&hash=*__USERNAME:HASH__*
 api.php?action=__getResources__&author=*__AUTHOR__*&hash=*__API_KEY__*
+api.php?action=__getResources__&author=*__AUTHOR__*&hash=*__API_KEY__*&category_id=*__CATEGORY_ID__*&grab_description
+api.php?action=__getResources__&author=*__AUTHOR__*&hash=*__API_KEY__*&grab_description
 </pre>
 
 *<a name="getResources-examples" href="#getResources-examples">Examples</a>:*
@@ -1344,6 +1396,8 @@ api.php?action=__getResources__&author=*__AUTHOR__*&hash=*__API_KEY__*
 api.php?action=__getResources__&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba249__*
 api.php?action=__getResources__&author=*__Contex__*&hash=*__Contex:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08__*
 api.php?action=__getResources__&author=*__Contex__*&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba249__*
+api.php?action=__getResources__&author=*__Contex__*&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba249__*&category_id=*__1__*&grab_description
+api.php?action=__getResources__&author=*__Contex__*&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba249__*&grab_description
 </pre>
 
 *<a name="getResources-response" href="#getResources-response">Response</a>:*
@@ -1359,6 +1413,8 @@ api.php?action=__getResources__&author=*__Contex__*&hash=*__d8e8fca2dc0f896fd7cb
       "creation_date": 1364352654,
       "category_id": 3,
       "version_id": 2,
+      "version_string": "1.2.3",
+      "file_hash": "6e2702efb9d7b34a48024939f015b5f6",
       "description_id": 2,
       "thread_id": 4601,
       "external_url": "",
@@ -1382,6 +1438,8 @@ api.php?action=__getResources__&author=*__Contex__*&hash=*__d8e8fca2dc0f896fd7cb
       "creation_date": 1364359662,
       "category_id": 2,
       "version_id": 5,
+      "version_string": "1.5.3",
+      "file_hash": "6e2702efb9d7b34a48024939f015b5f6",
       "description_id": 5,
       "thread_id": 2449,
       "external_url": "",
@@ -1407,14 +1465,21 @@ Returns a list of general stats items.
 
 *NOTE:* If user hash is used, some data may be ignored unless the user can bypass user privacy.
 
+*<a name="getStats-additional-parameters" href="#getStats-additional-parameters">Additional Parameters</a>:*
+
+|_. Parameter Value |_. Description |_. Example |
+| "*include_deleted*":#getStats-parameters-include_deleted | <a name="getStats-parameters-include_deleted" />Include the deleted threads/posts in the stats. | NONE |
+
 *<a name="getStats-requests" href="#getStats-requests">Requests</a>:*
 <pre>api.php?action=__getStats__&hash=*__USERNAME:HASH__*
 api.php?action=__getStats__&hash=*__API_KEY__*
+api.php?action=__getStats__&hash=*__API_KEY__*&include_deleted
 </pre>
 
 *<a name="getStats-examples" href="#getStats-examples">Examples</a>:*
 <pre>api.php?action=__getStats__&hash=*__Contex:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08__*
 api.php?action=__getStats__&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba249__*
+api.php?action=__getStats__&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba249__*&include_deleted
 </pre>
 *<a name="getStats-response" href="#getStats-response">Response</a>:*
 <pre><code>{
@@ -1481,7 +1546,8 @@ api.php?action=__getThread__&value=*__1337__*&hash=*__d8e8fca2dc0f896fd7cb4cb003
   "last_post_id": 347382,
   "last_post_user_id": 2,
   "last_post_username": "ContextTest",
-  "prefix_id": 0
+  "prefix_id": 0,
+  "absolute_url":"http:\/\/xenapi.net\/index.php?thread\/1337\/"
 }</code></pre>
 
 ***
@@ -1562,7 +1628,8 @@ api.php?action=__getThreads__&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba249__*
       "last_post_id": 1,
       "last_post_user_id": 2,
       "last_post_username": "ExampleUser",
-      "prefix_id": 0
+      "prefix_id": 0,
+      "absolute_url":"http:\/\/xenapi.net\/index.php?thread\/1\/"
     },
     "2": {
       "thread_id": 2,
@@ -1583,7 +1650,8 @@ api.php?action=__getThreads__&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba249__*
       "last_post_id": 2,
       "last_post_user_id": 2,
       "last_post_username": "ExampleUser",
-      "prefix_id": 0
+      "prefix_id": 0,
+      "absolute_url":"http:\/\/xenapi.net\/index.php?thread\/2\/"
     }
   }
 }</code></pre>
