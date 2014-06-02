@@ -24,7 +24,7 @@ h2. <a name="actions" href="#actions">Summary of actions</a>
 | "getActions":#getActions | 1.0 | "performance":#parameter-performance | Returns a list of all the available actions and their permission levels | |
 | "getAlerts":#getAlerts | 1.1 | "performance":#parameter-performance, "grab_as":#parameter-grab_as | Returns the alerts of the specified user | |
 | "getAvatar":#getAvatar | 1.0 | "performance":#parameter-performance, "grab_as":#parameter-grab_as | Returns the avatar of the specified user | |
-| "getConversation":#getConversation | 1.4 | "performance":#parameter-performance | Returns the specified conversation | Missing documentation | |
+| "getConversation":#getConversation | 1.4 | "performance":#parameter-performance | Returns the specified conversation | Missing documentation |
 | "getConversations":#getConversations | 1.3 | "performance":#parameter-performance, "limit":#parameter-limit, "grab_as":#parameter-grab_as | Returns the conversations of the specified user | |
 | "getGroup":#getGroup| 1.0 | "performance":#parameter-performance | Returns any relevant information about the specified group | |
 | "getNode":#getNode | 1.3.1 | "performance":#parameter-performance | Returns any relevant information about the specified node | |
