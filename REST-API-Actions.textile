@@ -1,3 +1,5 @@
+This wiki is outdated and does not contain every feature (as they're not documented), feel free to open an issue if you have any questions.
+
 Here's a complete list of all the different actions and their response.
 
 For these examples I'm using these the following values:
@@ -35,7 +37,7 @@ h2. <a name="actions" href="#actions">Summary of actions</a>
 | "getProfilePosts":#getProfilePosts | 1.3 | "performance":#parameter-performance, "grab_as":#parameter-grab_as, "order_by":#parameter-order_by, "order":#parameter-order, "limit":#parameter-limit | Returns a list of profile posts | |
 | "getResource":#getResource | 1.2 | "performance":#parameter-performance | Returns any relevant information about the specified resource | |
 | "getResources":#getResources | 1.2 | "performance":#parameter-performance | Returns a list of the resources | |
-| "getResourcesCategories":#getResourcesCategories | 1.4 | "performance":#parameter-performance | Returns a list of resource categories | Missing documentation |
+| "getResourceCategories":#getResourceCategories | 1.4 | "performance":#parameter-performance | Returns a list of resource categories | Missing documentation |
 | "getStats":#getStats | 1.3 | "performance":#parameter-performance | Returns a list of relevant stats items | |
 | "getThread":#getThread | 1.3 | "performance":#parameter-performance, "grab_as":#parameter-grab_as | Returns any relevant information about the specified thread | |
 | "getThreads":#getThreads | 1.3 | "performance":#parameter-performance, "grab_as":#parameter-grab_as, "order_by":#parameter-order_by, "order":#parameter-order, "limit":#parameter-limit | Returns a list of threads | |
