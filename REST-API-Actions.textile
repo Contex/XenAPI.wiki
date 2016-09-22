@@ -22,7 +22,7 @@ h2. <a name="actions" href="#actions">Summary of actions</a>
 | "createAlert":#createAlert | 1.4 | "performance":#parameter-performance | Creates an alert for the specified user | Missing documentation |
 | "createConversation":#createConversation | 1.4 | "performance":#parameter-performance, "grab_as":#parameter-grab_as | Creates a conversation as the specified user | Missing documentation |
 | "createConversationReply":#createConversationReply | 1.4 | "performance":#parameter-performance, "grab_as":#parameter-grab_as | Creates a conversation reply as the specified user | Missing documentation |
-| "createPost":#createPost | 1.4 | "performance":#parameter-performance, "grab_as":#parameter-grab_as | Creates a new post as the specified user | Missing documentation |
+| "createPost":#createPost | 1.4 | "performance":#parameter-performance, "grab_as":#parameter-grab_as | Creates a new post as the specified user | Partial documentation |
 | "createProfilePost":#createProfilePost | 1.4 | "performance":#parameter-performance, "grab_as":#parameter-grab_as | Creates a new profile post as the specified user | Missing documentation |
 | "createProfilePostComment":#createProfilePostComment | 1.4 | "performance":#parameter-performance, "grab_as":#parameter-grab_as | Creates a new profile post comment as the specified user | Missing documentation |
 | "createThread":#createThread | 1.4 | "performance":#parameter-performance, "grab_as":#parameter-grab_as | Creates a new thread as the specified user | Missing documentation |
@@ -1961,5 +1961,22 @@ api.php?action=register&hash=*__d8e8fca2dc0f896fd7cb4cb0031ba249__*&username=*__
   "data": "a:3:{s:4:\"hash\";s:64:\"f1a9f22e79366a9d7b8fcf18178d7bc95c8057ec6f8904b48809f24c2f40efdb\";s:4:\"salt\";s:64:\"f30d7f122f8db2f2c9f92755a667149ed524ae50ab1c0e2f269c4588f8e5835a\";s:8:\"hashFunc\";s:6:\"sha256\";}",
   "remember_key": "11d20c2e9ffbbd7466a872dacf18051a47d94dce"
 }</code></pre>
+
+***
+
+h4. <a name="createPost" href="#createPost">createPost</a>
+
+Creates a new post as the specified user 
+
+See "*Error Codes*":#error-codes for more information.
+
+See "*User Error Codes*":#user-error-codes for more information regarding registration related errors.
+
+*<a name="createPost-required-parameters" href="#createPost-required-parameters">Required Parameters:</a>:*
+
+|_. Parameter Value |_. Description |_. Example |
+| "*grab_as*":#createPost-parameters-grab_as| <a name="createPost-parameters-grab_as" /> Post author | |
+| "*thread_id*":#createPost-parameters-thread_id| <a name="createPost-parameters-thread_id" /> Thread Id | |
+| "*message*":#createPost-parameters-message| <a name="createPost-parameters-message" /> Message | Lorem [b]ipsum[/b] |
 
 ***
