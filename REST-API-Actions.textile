@@ -1,5 +1,12 @@
 This wiki is outdated and does not contain every feature (as they're not documented), feel free to open an issue if you have any questions.
 
+h2. <a name="toc" href="#toc">Table of Contents</a>
+* "Summary of actions":#actions
+* "Error Codes":#error-codes
+* "User Error Codes":#user-error-codes
+* "Additional Parameters":#additional-parameters
+* "More information about each action":#more-information-about-each-action
+
 Here's a complete list of all the different actions and their response.
 
 For these examples I'm using these the following values:
@@ -125,6 +132,15 @@ h2. <a name="additional-parameters" href="#additional-parameters">Additional Par
 
 Additional parameters are parameters that can be added to each action.
 Note that some actions might not support the parameter, for more information check the <a href="#actions">additional parameters list</a> for each action.
+
+h3. <a name="summary-additional-parameters" href="#summary-additional-parameters">Summary of additional parameters</a>
+
+|_. Parameter Name |_. Summary |
+| "grab_as":#parameter-grab_as | Allows to grab the action as another user. |
+| "performance":#parameter-performance | Adds performance related variables to the response. |
+| "order_by":#parameter-order_by | Only allowed columns |
+| "order":#parameter-order | Default: *descending* |
+| "limit":#parameter-limit | Default: *10* |
 
 h4. <a name="parameter-grab_as" href="#parameter-grab_as">grab_as</a>
 
