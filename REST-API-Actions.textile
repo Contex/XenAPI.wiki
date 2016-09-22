@@ -1841,6 +1841,13 @@ See "*Error Codes*":#error-codes for more information.
 
 See "*User Error Codes*":#user-error-codes for more information regarding registration related errors.
 
+*<a name="register-required-parameters" href="#register-required-parameters">Required Parameters</a>:*
+
+|_. Parameter Value |_. Description |_. Example |
+| "*username*":#register-parameters-username| <a name="register-parameters-username" /> Username |  |
+| "*password*":#register-parameters-password| <a name="register-parameters-password" /> Password| |
+| "*email*":#register-parameters-email| <a name="register-parameters-email" /> Email | |
+
 *<a name="register-additional-parameters" href="#register-additional-parameters">Additional Parameters</a>:*
 
 |_. Parameter Value |_. Description |_. Example |
