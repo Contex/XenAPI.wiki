@@ -23,9 +23,11 @@ h2. <a name="actions" href="#actions">Summary of actions</a>
 | "createConversation":#createConversation | 1.4 | "performance":#parameter-performance, "grab_as":#parameter-grab_as | Creates a conversation as the specified user | Missing documentation |
 | "createConversationReply":#createConversationReply | 1.4 | "performance":#parameter-performance, "grab_as":#parameter-grab_as | Creates a conversation reply as the specified user | Missing documentation |
 | "createPost":#createPost | 1.4 | "performance":#parameter-performance, "grab_as":#parameter-grab_as | Creates a new post as the specified user | Partial documentation |
+| "editPost":#editPost | ? | "performance":#parameter-performance, "grab_as":#parameter-grab_as,"post_id":#parameter-post_id, "thread_id":#parameter-thread_id, "message":#parameter-message | Edit existing post | Missing documentation |
 | "createProfilePost":#createProfilePost | 1.4 | "performance":#parameter-performance, "grab_as":#parameter-grab_as | Creates a new profile post as the specified user | Missing documentation |
 | "createProfilePostComment":#createProfilePostComment | 1.4 | "performance":#parameter-performance, "grab_as":#parameter-grab_as | Creates a new profile post comment as the specified user | Missing documentation |
-| "createThread":#createThread | 1.4 | "performance":#parameter-performance, "grab_as":#parameter-grab_as | Creates a new thread as the specified user | Missing documentation |
+| "createThread":#createThread | 1.4 | "performance":#parameter-performance, "grab_as":#parameter-grab_as, "node_id":#parameter-node_id, "prefix_id":#parameter-prefix_id, "title":#parameter-title, "message":#parameter-message | Creates a new thread and first post as the specified user | Missing documentation |
+| "editThread":#createThread | ? | "performance":#parameter-performance, "grab_as":#parameter-grab_as, "thread_id":#parameter-thread_id, "node_id":#parameter-node_id, "prefix_id":#parameter-prefix_id, "title":#parameter-title, "discussion_open":#parameter-discussion_open, "sticky":#parameter-sticky | Edit existing thread | Missing documentation |
 | "editUser":#editUser | 1.3 | "performance":#parameter-performance | Edits a XenForo user | |
 | "deletePost":#deletePost | 1.4 | "performance":#parameter-performance | Deletes a post as the specified user | Missing documentation |
 | "getAddon":#getAddon | 1.2 | "performance":#parameter-performance | Returns any relevant information about the specified addon | |
